@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111019"><meta name="description" content="GTA VI Story Tracker — acompanhamento local de missões, atividades e colecionáveis."><meta name="referrer" content="no-referrer"><title>GTA VI — Story Tracker</title>
+<style>
+:root{--bg:#0d0c13;--panel:#171521;--panel2:#211d2d;--line:#342d42;--text:#f5f1fa;--muted:#aaa2b7;--pink:#ff4fa3;--cyan:#48d8e8;--gold:#f4c45e;--green:#68d69a;--red:#ff727c}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#512344 0,transparent 35%),radial-gradient(ellipse at 0% 30%,#173c52 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:24px}.wrap{max-width:900px;margin:auto;padding:20px 16px}.hero{border:1px solid #60405c;border-radius:22px;padding:22px;background:linear-gradient(120deg,#301b35dd,#142a3bdd),repeating-linear-gradient(135deg,#ffffff08 0 1px,transparent 1px 8px);position:relative;overflow:hidden}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(28px,7vw,44px);line-height:1;margin:9px 0 8px;letter-spacing:-1.5px}.hero h1 span{color:var(--pink)}.hero p{color:#d5cbdc;margin:0;max-width:540px} .chapter-card{background:#171521;border:1px solid var(--line);border-radius:15px;padding:14px;margin:12px 0}
+.chapter-card.locked{opacity:.72;border-style:dashed}
+.chapter-card h3{margin:0;font-size:16px}
+.chapter-card p{margin:5px 0;color:var(--muted);font-size:12px}
+.chapter-card .progress{margin:10px 0 2px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.stat,.panel{background:#171521eF;border:1px solid var(--line);border-radius:16px;padding:15px}.stat b{font-size:26px;display:block}.stat small,.muted{color:var(--muted)}.section{margin:22px 0 10px;font-size:17px}.progress{height:8px;background:#393244;border-radius:20px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));width:0}.tabs{display:flex;gap:7px;overflow:auto;padding:12px 0;position:sticky;top:0;background:#0d0c13ed;z-index:5;backdrop-filter:blur(12px)}button,select,input,textarea{font:inherit}.tab,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:12px;white-space:nowrap}.tab.active,.btn.primary{background:linear-gradient(110deg,#9e3471,#285b70);border-color:#b74b91}.btn{cursor:pointer}.btn.small{padding:7px 10px;font-size:12px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar input,.toolbar select,.field{background:#100e18;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;min-width:0}.toolbar input{flex:1;min-width:130px}.item{display:flex;gap:11px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #302a3a}.item:last-child{border-bottom:0}.check{width:22px;height:22px;accent-color:#f34b9b;flex:none;margin-top:2px}.itemmain{flex:1;min-width:0}.itemtitle{font-weight:650}.itemmeta{font-size:12px;color:var(--muted);margin-top:3px}.tag{display:inline-block;font-size:10px;border-radius:20px;padding:3px 7px;margin:5px 4px 0 0;background:#30283b;color:#d8cce4}.tag.warn{background:#4a3520;color:#ffd88a}.tag.danger{background:#4a252e;color:#ff9da5}.tag.ok{background:#1e4034;color:#9de8bc}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.hidden{display:none!important}.notice{border:1px solid #76562a;background:#332817;border-radius:14px;padding:13px;color:#ffe2a6;font-size:13px;margin:12px 0}.empty{padding:24px;text-align:center;color:var(--muted)}.bottom{position:static;background:transparent;border-top:1px solid var(--line);padding:18px 0 28px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;z-index:auto}.bottom button{font-size:12px}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:end;justify-content:center;z-index:20}.modal.open{display:flex}.sheet{background:#191623;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px;width:min(100%,600px);max-height:90vh;overflow:auto}.sheet input,.sheet select,.sheet textarea{display:block;width:100%;margin:6px 0 13px;background:#100e18;border:1px solid var(--line);color:white;border-radius:10px;padding:11px}.sheet label{font-size:12px;color:var(--muted)}.sheet h3{margin:0 0 14px}.foot{color:#8f879d;font-size:11px;margin:20px 2px}.chapter{border-left:3px solid var(--pink);padding-left:12px;margin:10px 0 16px}.dangertext{color:var(--red)}#deleteBtn{border:1px solid #7a3440;border-radius:10px;padding:10px;background:#321b25;color:#ff9da5}.statusSelect{max-width:150px}.readonly-field{background:#100e18;border:1px solid var(--line);color:#e8dfed;border-radius:10px;padding:11px;min-height:42px}.description-field{line-height:1.5;color:#d5cbdc}.mission-open:focus{outline:2px solid var(--pink);outline-offset:4px;border-radius:4px}@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wrap{padding-top:28px}.modal{align-items:center}.sheet{border-radius:20px}}
+/* Aplicativo independente: todos os estilos e scripts estão neste arquivo. */\n</style></head>
+<body><main class="wrap">
+<header class="hero"><div class="eyebrow">LEONIDA • STORY MODE COMPANION</div><h1>GTA <span>VI</span><br>STORY TRACKER</h1><p>Seu progresso, suas missões e cada item importante da campanha — organizados em um só lugar.</p><div id="saveState" style="font-size:11px;color:#9de8bc;margin-top:10px">Carregando dados…</div></header>
+<div class="tabs" id="tabs"><button class="tab active" data-view="home">Visão geral</button><button class="tab" data-view="missions">Missões</button><button class="tab" data-view="activities">Atividades</button><button class="tab" data-view="collectibles">Colecionáveis</button><button class="tab" data-view="missables">Perdíveis</button></div>
+<section id="home"><h2 class="section">Seu progresso</h2><div class="grid"><div class="stat"><b id="totalDone">—</b><small>Registros concluídos</small></div><div class="stat"><b id="totalPending">—</b><small>Pendentes / a validar</small></div><div class="stat"><b id="missableCount">—</b><small>Itens com risco de perda</small></div><div class="stat"><b id="percent">—</b><small>Progresso do catálogo cadastrado</small></div></div><div class="panel"><div class="row"><strong>Capítulo 1 — Just Like Paradise</strong><span class="tag ok">Base histórica</span></div><div class="progress"><i id="chapterBar"></i></div><div class="itemmeta" id="chapterText">Carregando histórico…</div></div><h2 class="section">Últimos registros do histórico</h2><div class="panel" id="recent"></div><div class="foot">O percentual considera somente os registros cadastrados. Não representa o percentual oficial do jogo. Seus dados ficam salvos neste navegador/aparelho. Use Exportar backup regularmente para não perder o progresso.</div></section>
+<section id="listView" class="hidden"><div class="row"><h2 class="section" id="listTitle">Missões</h2><button class="btn primary small" id="addBtn">＋ Adicionar</button></div><div class="toolbar"><select id="chapterFilter" aria-label="Selecionar capítulo"><option value="all">Todos os capítulos</option></select><input id="search" placeholder="Buscar no catálogo…"><select id="filter"><option value="all">Todos os status</option><option value="done">Concluídos</option><option value="pending">Pendentes</option><option value="uncertain">A validar</option><option value="lost">Perdidos</option></select></div><div class="panel" id="items"></div></section>
+</main><section class="wrap" style="padding-top:0;padding-bottom:8px"><h2 class="section">Dados e backup</h2><div class="bottom"><button class="btn small" id="exportBtn">Exportar backup</button><button class="btn small" id="importBtn">Importar backup</button><button class="btn small" id="resetBtn">Restaurar base</button><input id="fileInput" type="file" accept="application/json" class="hidden"></div>
+<div class="modal" id="missionDetailModal"><div class="sheet"><div class="row"><h3 id="missionDetailTitle">Missão</h3><button class="btn small" id="closeMissionDetail">Fechar</button></div><p class="itemmeta" id="missionDetailChapter"></p><div class="notice hidden" id="missionMissableNotice"><b>Atenção antes de avançar:</b> esta missão possui conteúdo perdível associado. Confira os itens pendentes antes de concluir.</div><h4>Descrição</h4><p class="description-field" id="missionDetailDescription"></p><h4>Localização</h4><p id="missionDetailLocation"></p><label for="missionDetailStatus">Status da missão</label><select id="missionDetailStatus"><option value="pending">Pendente</option><option value="done">Concluído</option></select></div></div>
+<div class="modal" id="missableConfirmModal"><div class="sheet"><h3>Você pegou o item perdível?</h3><p id="missableConfirmText" class="description-field"></p><div class="row"><button class="btn" id="missableNo">Não / ainda não</button><button class="btn primary" id="missableYes">Sim, peguei</button></div></div></div>
+<div class="modal" id="modal"><div class="sheet"><div class="row"><h3 id="modalTitle">Adicionar registro</h3><button class="btn small" id="closeModal">Fechar</button></div><form id="itemForm"><label>Nome</label><input id="fName" required><label>Identificação</label><div id="fCategoryLabel" class="readonly-field"></div><input id="fCategory" type="hidden"><label>Status</label><select id="fStatus"><option value="pending">Pendente</option><option value="done">Concluído</option><option value="uncertain">A validar</option><option value="lost">Perdido</option></select><label>Capítulo</label><input id="fChapter" type="number" min="1" max="99" value="1"><label>Localização (opcional)</label><input id="fLocation" placeholder="Ex.: Manatee Motel"><label>Data de conclusão/coleta (opcional)</label><input id="fDate" type="date"><label>Descrição da missão</label><div id="fDescription" class="readonly-field description-field">Descrição ainda não cadastrada.</div><div class="row"><button class="btn dangertext" type="button" id="deleteBtn">Excluir registro</button><button class="btn primary" type="submit">Salvar registro</button></div></form></div></div>
+<script>
+const seed = [
+{id:"story_c1_01",name:"Prólogo",originalName:"Prologue",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_02",name:"Pescaria",originalName:"Gone Fishing",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_03",name:"Prepare-se",originalName:"Gear Up",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_04",name:"Só um Arranhão",originalName:"Just A Scratch",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_05",name:"Taxas de Laboratório",originalName:"Lab Fees",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_06",name:"Atenção Indesejada",originalName:"Unwanted Attention",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_07",name:"Trabalho nos Canos",originalName:"Pipework",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_08",name:"Ei, Arnold!",originalName:"Hey Arnold!",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_09",name:"Sonhos na Ilha",originalName:"Island Dreams",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_10",name:"Feng Shui",originalName:"Feng Shui",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_11",name:"De Volta para Casa",originalName:"Coming Home",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_12",name:"Buck Me",originalName:"Buck Me",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_13",name:"Limpeza para Donnie",originalName:"Clean Up After Donnie",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_14",name:"De Volta à Terra",originalName:"Down To Earth",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_15",name:"Céu Limpo",originalName:"Clear Skies",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_16",name:"Liberação Diurna",originalName:"Day Release",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_17",name:"Atolado",originalName:"Swamped",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"m1",name:"Don Sumiu",originalName:"Don Gone",category:"missions",status:"done",chapter:1,location:"Trailer de Donnie, em Key Lento",description:"Jason esvazia o trailer de Donnie e elimina os rastros para fazer parecer que ele deixou a região.",notes:"Status preservado do acompanhamento anterior."},
+{id:"m2",name:"Recalibragem",originalName:"Recalibration",category:"missions",status:"done",chapter:1,location:"Casa de Jason, em Key Lento",description:"Jason e Lúcia acompanham Cal em um passeio de pesca para ajudá-lo a lidar com a perda de Donnie.",notes:"Status preservado do acompanhamento anterior."},
+{id:"m6",name:"Armadilha para Turistas",originalName:"Tourist Trap",category:"missions",status:"uncertain",chapter:1,location:"Praia ao sul de Key Lento",description:"Registrada como ponto de não retorno do Capítulo 1; confirme o status no jogo antes de avançar.",hasMissables:true,notes:""},
+{id:"m7",name:"Lar, Doce Lar",originalName:"Home Sweet Home",category:"missions",status:"uncertain",chapter:1,location:"Casa de Jason, em Key Lento",description:"Missão relacionada à saída de Jason e Lúcia de Key Lento; status a confirmar.",notes:""},
+{id:"m5",name:"Hora da Alta",originalName:"Discharge Time",category:"missions",status:"done",chapter:1,location:"Hospital de Vice City, 2º andar, quarto 203",description:"Lúcia encontra Jason no hospital e os dois precisam escapar juntos após um ataque.",notes:"Status preservado do acompanhamento anterior."},
+{id:"story_c2_01",name:"O Que Tem na Bolsa?",originalName:"What's In The Bag?",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_02",name:"Caçador de Ambulâncias",originalName:"Ambulance Chaser",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_03",name:"Acabei de Me Mudar",originalName:"Just Moved In",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"m3",name:"Viagem com as Garotas",originalName:"Girls' Trip",category:"missions",status:"done",chapter:2,location:"A confirmar",description:"Missão registrada como concluída no acompanhamento anterior.",notes:"Status preservado do acompanhamento anterior."},
+{id:"story_c2_05",name:"Moses",originalName:"Moses",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_06",name:"Carro do Dia a Dia",originalName:"Daily Driver",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_07",name:"Slam Dunk",originalName:"Slam Dunk",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_08",name:"Corrida para o Café da Manhã",originalName:"Breakfast Run",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_09",name:"Pausa para o Café",originalName:"Coffee Break",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_10",name:"Prazer à Tarde",originalName:"Afternoon Delight",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_11",name:"Thrillbillies",originalName:"Thrillbillies",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_12",name:"Gira o Pulso, Esmaga e Rouba",originalName:"Twist Wrist, Smash, Grab",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_13",name:"Fazendo Check-out",originalName:"Checking Out",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c3_01",name:"Bem-vindo a Vice City",originalName:"Welcome To Vice City",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_02",name:"Escolha do Revendedor",originalName:"Dealer's Choice",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_03",name:"Conheça os Heders",originalName:"Meet The Heders",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_04",name:"Procedência Duvidosa",originalName:"Dubious Provenance",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_05",name:"Mamãe Sabe Melhor",originalName:"Mami Knows Best",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_06",name:"Imóveis em South Leonida",originalName:"South Leonida Real Estate",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_07",name:"Tyrone",originalName:"Tyrone",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_08",name:"Aqui, Gatinha",originalName:"Here, Kitty Kitty",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_09",name:"Laboratórios Kitter Litter",originalName:"Kitter Litter Labs",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_10",name:"Serviço de Carro",originalName:"Car Service",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_11",name:"Destaque Principal",originalName:"Top Billing",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_12",name:"Hora da Boobie",originalName:"Boobie Time",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_13",name:"Primeiras Impressões",originalName:"First Impressions",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_14",name:"Trânsito Cruzado",originalName:"Crosstown Traffic",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_15",name:"Verificação de Crédito",originalName:"Credit Check",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_16",name:"Roube o Zorrusso para Randy",originalName:"Steal The Zorrusso For Randy",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_17",name:"Banco Nacional Sinfrontera",originalName:"Sinfrontera National Bank",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_18",name:"Especialista em Segurança",originalName:"Security Expert",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_19",name:"Viva ou Morra",originalName:"Ride Or Die",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_20",name:"Propriedade da Empresa",originalName:"Company Property",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_21",name:"O Elo Perdido",originalName:"The Missing Link",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_22",name:"Palavra de Segurança",originalName:"Safe Word",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_23",name:"Piolhos",originalName:"Cooties",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_24",name:"Emparedado",originalName:"Bricked Up",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_25",name:"Cobranças Ocultas",originalName:"Hidden Charges",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_26",name:"O Golpe do Cartel",originalName:"The Cartel Heist",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c4_01",name:"Ocean Beach",originalName:"Ocean Beach",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_02",name:"Outra Vida",originalName:"Another Life",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_03",name:"Carros da Empresa",originalName:"Company Cars",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_04",name:"Contrate um Advogado",originalName:"Lawyer Up",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_05",name:"Festa Pesada",originalName:"Party Hard",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_06",name:"Trabalho Pesado",originalName:"Heavy Lifting",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_07",name:"Foto/Sessão",originalName:"Photo/Shoot",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_08",name:"Ganhos Musculares",originalName:"Making Gainz",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_09",name:"Fique de Olho",originalName:"Watch It",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_10",name:"Injeções de Dinheiro",originalName:"Cash Injections",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_11",name:"Hora de Amador",originalName:"Amateur Hour",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_12",name:"Trabalho Sujo",originalName:"Dirty Work",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_13",name:"Bagagem Demais",originalName:"Too Much Baggage",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_14",name:"Aventuras como Babá",originalName:"Adventures In Babysitting",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_15",name:"Provas Frescas",originalName:"Fresh Evidence",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_16",name:"Jogo de Poder",originalName:"Power Play",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_17",name:"Brincadeira de Criança",originalName:"Child's Play",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_18",name:"Manchetes",originalName:"Headliners",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_19",name:"Vigilância Próxima",originalName:"Close Surveillance",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_20",name:"Método de Entrega",originalName:"Delivery Method",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_21",name:"Trabalho em Equipe",originalName:"Team Building",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_22",name:"Serviço Completo",originalName:"Fully Catered",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_23",name:"Operação VCIA",originalName:"VCIA Takedown",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_24",name:"Pôr do Sol",originalName:"Sunset",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_25",name:"Começando do Zero",originalName:"Starting From Zero",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c5_01",name:"Um Pássaro na Mão",originalName:"Bird In The Hand",category:"missions",status:"pending",chapter:5,notes:""},
+{id:"story_c5_02",name:"Tomando Liberdades",originalName:"Taking Liberties",category:"missions",status:"pending",chapter:5,notes:""},
+{id:"story_c5_03",name:"VC Baby",originalName:"VC Baby",category:"missions",status:"pending",chapter:5,notes:""},
+{id:"story_c5_04",name:"Marmita",originalName:"Doggie Bag",category:"missions",status:"pending",chapter:5,notes:""},
+{id:"story_c5_05",name:"Operação Savage Glory",originalName:"Operation Savage Glory",category:"missions",status:"pending",chapter:5,notes:""},
+{id:"story_c5_06",name:"Custódia Protetiva",originalName:"Protective Custody",category:"missions",status:"pending",chapter:5,notes:""},
+{id:"story_c5_07",name:"O Fim da Estrada",originalName:"The End Of The Road",category:"missions",status:"pending",chapter:5,notes:""},
+{id:'m4',name:'Wyman',originalName:'Wyman',category:'activities',status:'done',chapter:2,location:'A confirmar',description:'Atividade secundária identificada no acompanhamento anterior; ponto de início a confirmar.',notes:'Status preservado; reclassificada como atividade secundária.'},
+
+{id:'a1',name:"Get Shirley's Rum",category:'activities',status:'done',chapter:1,notes:'Marcada como concluída no checklist anterior.'},
+{id:'a2',name:'Steal the Scooter',category:'activities',status:'done',chapter:1,notes:'Marcada como concluída no checklist anterior.'},
+{id:'a3',name:'Buy Lucia a Necklace',category:'activities',status:'done',chapter:1,notes:'Marcada como concluída no checklist anterior.'},
+{id:'a4',name:'Find the Lost Drugs',category:'activities',status:'done',chapter:1,notes:'Marcada como concluída no checklist anterior.'},
+{id:'a5',name:'Clock Out',category:'activities',status:'done',chapter:1,notes:'Marcada como concluída no checklist anterior.'},
+{id:'a6',name:'Ring the Bell!',category:'activities',status:'done',chapter:1,notes:'Marcada como concluída no checklist anterior.'},
+{id:'a7',name:'Pick Up Groceries',category:'activities',status:'done',chapter:1,notes:'Confirmada como feita.'},
+{id:'a8',name:'Buy Flowers',category:'activities',status:'done',chapter:1,notes:'Confirmada como feita.'},
+{id:'a9',name:'Get The Chop',category:'activities',status:'done',chapter:1,notes:'Confirmada como feita.'},
+{id:'a10',name:"Get Lucia's Clothes",category:'activities',status:'done',chapter:1,notes:'Confirmada como feita.'},
+{id:'a11',name:"Donnie's Lost Drugs",category:'activities',status:'done',chapter:1,notes:'Marcada como concluída no checklist anterior.'},
+{id:'a12',name:'Catch a Bigger Fish',category:'activities',status:'done',chapter:1,notes:'Marcada como concluída no checklist anterior.'},
+{id:'a13',name:"Kenton's Treasure Dives",category:'activities',status:'done',chapter:1,notes:'Marcada como concluída no checklist anterior.'},
+{id:'c1',name:'Macizo Cigars',category:'collectibles',status:'done',chapter:1,notes:'Item registrado como coletado.'},
+{id:'c2',name:"Donnie's Glasses",category:'collectibles',status:'done',chapter:1,notes:'Óculos de Donnie registrados como coletados.'},
+{id:'c3',name:"Donnie's H&L .38 Revolver",category:'collectibles',status:'done',chapter:1,notes:'Revólver de Donnie registrado como obtido.'},
+{id:'c4',name:'Marabunta Grande Hobo Shotgun',category:'collectibles',status:'done',chapter:1,notes:'Espingarda confirmada como coletada.'},
+{id:'c5',name:"Donnie's Cap",category:'collectibles',status:'done',chapter:1,notes:'Boné confirmado como coletado.'},
+{id:'c6',name:'Exclusive Knife',category:'collectibles',status:'done',chapter:1,notes:'Faca exclusiva confirmada como coletada.'},
+{id:'c7',name:'Kingfishers Laird 350 Rifle',category:'collectibles',status:'done',chapter:1,location:'Manatee Motel',notes:'Confirmado como coletado no Manatee Motel.'},
+{id:'c8',name:'Rusty Anchor Jacket',category:'collectibles',status:'done',chapter:1,notes:'Jaqueta confirmada como obtida.'},
+{id:'c9',name:'Photograph from Rusty Anchor',category:'collectibles',status:'done',chapter:1,notes:'Fotografia confirmada como obtida.'},
+{id:'c10',name:"Jason's House Personal Photographs",category:'collectibles',status:'done',chapter:1,notes:'Fotografias pessoais registradas como coletadas.'},
+{id:'x1',name:'Meditation with Lucia',category:'missables',status:'lost',chapter:1,notes:'Usuário informou que não realizou; marcada como perdida no acompanhamento.'},
+{id:'x2',name:'Trailer Money',category:'missables',status:'uncertain',chapter:1,relatedMissionId:'m6',notes:'Usuário informou que foi direto para o avião. Confirmar se ficou indisponível.'},
+{id:'x3',name:'Andy Jacket / Rusty Anchor clothing',category:'missables',status:'done',chapter:1,notes:'Jaqueta foi confirmada posteriormente como obtida.'}
+];
+const labels={missions:'Missões principais',activities:'Atividades secundárias',collectibles:'Colecionáveis e itens',missables:'Conteúdo perdível'};
+const statusLabels={done:'Concluído',pending:'Pendente',uncertain:'A validar',lost:'Perdido'};
+const categoryLabels={missions:'Missão principal',activities:'Atividade secundária',collectibles:'Colecionável / item',missables:'Conteúdo perdível'};
+const chapterAreas={1:'Leonida Keys',2:'Port Gellhorn',3:'Vice City',4:'Vice City',5:'Vice City e Leonida'};
+const missionSummaries={
+'Prologue':'Lúcia conhece sua conselheira durante o início da história.',
+'Gone Fishing':'Jason e Donnie realizam uma operação de contrabando.',
+'Gear Up':'Jason compra uma arma longa para o trabalho.',
+'Just A Scratch':'Jason leva seu Ganado para conserto.',
+'Lab Fees':'Jason cobra valores de aluguel.',
+'Unwanted Attention':'Cal e Jason seguem para Hamlet.',
+'Pipework':'Jason realiza um serviço de manutenção.',
+'Hey Arnold!':'Brian, Jason e Cal procuram um intermediário.',
+'Island Dreams':'Jason pratica mergulho.',
+'Feng Shui':'Jason e Cal reorganizam móveis.',
+'Coming Home':'Jason reencontra Lúcia.',
+'Buck Me':'Jason e Lúcia lidam com assuntos bancários.',
+'Clean Up After Donnie':'Jason recupera uma encomenda para Donnie.',
+'Down To Earth':'Jason e Lúcia fazem um serviço de contrabando.',
+'Clear Skies':'Jason e Donnie visitam um grupo de motociclistas.',
+'Day Release':'Mattia, Jason e Lúcia saem juntos.',
+'Swamped':'Jason, Brian e Lorrie encontram os Kingfishers.',
+'Recalibration':'Jason e Lúcia passam um tempo com Cal.',
+'Tourist Trap':'Jason e Lúcia aceitam um trabalho de retirada.',
+'Home Sweet Home':'Lúcia retorna à casa de Jason.',
+'Discharge Time':'Lúcia visita Jason no hospital.'
+};
+function missionDescription(x){return x.description||missionSummaries[x.originalName]||'Resumo detalhado desta missão ainda não foi confirmado. Consulte o objetivo exibido no jogo.'}
+function missionLocation(x){return x.location||('Área geral: '+(chapterAreas[Number(x.chapter)]||'a confirmar')+' (ponto exato de início não confirmado).')}
+function allowedStatusOptions(x){const opts=x.category==='activities'||x.category==='missables'?[['pending','Pendente'],['done','Concluído'],['lost','Perdido']]:[['pending','Pendente'],['done','Concluído']];return opts.map(([k,v])=>`<option value="${k}" ${x.status===k?'selected':''}>${v}</option>`).join('')}
+const STORE='gta6tracker_v2';
+let data=load(), view='home', editing=null, selectedChapter='all', pendingMissableIds=[];
+
+function clone(v){return JSON.parse(JSON.stringify(v))}
+function load(){
+  try {
+    const raw=localStorage.getItem(STORE) || localStorage.getItem('gta6tracker_v1');
+    const parsed=raw?JSON.parse(raw):[];
+    const saved=Array.isArray(parsed)?parsed:(Array.isArray(parsed.items)?parsed.items:[]);
+    const byId=new Map(saved.filter(x=>x&&x.id).map(x=>[x.id,x]));
+    const merged=seed.map(base=>{
+      const prior=byId.get(base.id);
+      const item=prior?{...base,...prior}:clone(base);
+      // Corrige somente a classificação/capítulo desses dois registros.
+      // Status, datas, notas e demais dados salvos permanecem intactos.
+      if(base.id==='m3'){item.category='missions';item.chapter=2;item.originalName="Girls' Trip";}
+      if(base.id==='m4'){item.category='activities';item.chapter=2;}
+      if(item.category==='missions'&&!['done','pending'].includes(item.status))item.status='pending';
+      byId.delete(base.id);
+      return item;
+    });
+    // Mantém também registros personalizados criados pelo usuário.
+    return merged.concat([...byId.values()]);
+  } catch(e){ return clone(seed); }
+}
+function save(){
+  try { localStorage.setItem(STORE,JSON.stringify(data)); setSaveState('Salvo neste aparelho'); }
+  catch(e){ setSaveState('Não foi possível salvar automaticamente. Exporte um backup.',true); }
+  render();
+}
+function setSaveState(msg,error=false){
+  let el=document.getElementById('saveState');
+  if(el){el.textContent=msg;el.style.color=error?'#ff9da5':'#9de8bc';}
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function counts(){
+  const done=data.filter(x=>x.status==='done').length;
+  const pending=data.filter(x=>x.status!=='done').length;
+  const risks=data.filter(x=>x.category==='missables'&&x.status!=='done').length;
+  return {done,pending,risks,pct:data.length?Math.round(done/data.length*100):0};
+}
+function render(){
+  const c=counts();
+  document.getElementById('totalDone').textContent=c.done;
+  document.getElementById('totalPending').textContent=c.pending;
+  document.getElementById('missableCount').textContent=c.risks;
+  document.getElementById('percent').textContent=c.pct+'%';
+  const active=unlockedChapter(), ch=data.filter(x=>x.category==='missions'&&Number(x.chapter)===active), cd=ch.filter(x=>x.status==='done').length;
+  document.getElementById('chapterBar').style.width=(ch.length?cd/ch.length*100:0)+'%';
+  document.querySelector('#home .panel .row strong').textContent='Capítulo '+active+' — '+chapterInfo[active-1].title;
+  document.getElementById('chapterText').textContent=cd+' de '+ch.length+' missões principais do capítulo atual concluídas.';
+  document.getElementById('recent').innerHTML=data.filter(x=>x.status==='done').slice(-5).reverse().map(x=>`<div class="item"><div class="itemmain"><div class="itemtitle">${esc(x.name)}</div>${x.originalName?'<div class="itemmeta">Nome original: '+esc(x.originalName)+'</div>':''}<div class="itemmeta">${labels[x.category]||'Registro'} • Capítulo ${esc(x.chapter||'—')}</div></div><span class="tag ok">Concluído</span></div>`).join('')||'<div class="empty">Nenhum registro concluído.</div>';
+  if(view!=='home') renderList();
+}
+const chapterInfo=[
+ {n:1,title:'Just Like Paradise',total:22},
+ {n:2,title:'Paradise Lost',total:13},
+ {n:3,title:'Tits Ass Drug Money',total:26},
+ {n:4,title:'Vice City, Baby',total:25},
+ {n:5,title:'Top of the World, Ma',total:7}
+];
+function unlockedChapter(){
+ let unlocked=1;
+ for(let n=1;n<5;n++){
+  const missions=data.filter(x=>x.category==='missions'&&Number(x.chapter)===n);
+  if(missions.length===chapterInfo[n-1].total&&missions.every(x=>x.status==='done')) unlocked=n+1;
+  else break;
+ }
+ return unlocked;
+}
+function renderList(){
+ const q=document.getElementById('search').value.toLowerCase();
+ let f=document.getElementById('filter').value;
+ document.getElementById('listTitle').textContent=labels[view];
+ const chapterSelect=document.getElementById('chapterFilter');
+ if(chapterSelect){chapterSelect.innerHTML='<option value="all">Todos os capítulos</option>'+chapterInfo.map(ch=>`<option value="${ch.n}">Capítulo ${ch.n} — ${ch.title}</option>`).join('');chapterSelect.value=selectedChapter;}
+ chapterSelect?.classList.toggle('hidden',!['missions','activities','collectibles'].includes(view));
+ document.getElementById('addBtn').classList.toggle('hidden',view==='missions');
+ document.getElementById('filter').innerHTML=view==='missions'?'<option value="all">Todos os status</option><option value="done">Concluídas</option><option value="pending">Pendentes</option>':'<option value="all">Todos os status</option><option value="done">Concluídos</option><option value="pending">Pendentes</option><option value="uncertain">A validar</option><option value="lost">Perdidos</option>';
+ if(view==='missions'&& !['all','done','pending'].includes(f)){document.getElementById('filter').value='all';f='all';}
+ if(view==='missions'){
+  const unlocked=unlockedChapter();
+  document.getElementById('items').innerHTML=chapterInfo.map(ch=>{
+   const all=data.filter(x=>x.category==='missions'&&Number(x.chapter)===ch.n);
+   const done=all.filter(x=>x.status==='done').length;
+   const locked=ch.n>unlocked;
+   const filtered=all.filter(x=>([x.name,x.originalName,x.description,x.notes,x.location].join(' ')).toLowerCase().includes(q)&&(f==='all'||x.status===f));
+   const body=locked
+    ?'<p>🔒 Bloqueado. Conclua todas as '+chapterInfo[ch.n-2].total+' missões principais do capítulo anterior para desbloquear.</p>'
+    :filtered.map(x=>`
+      <div class="item">
+       <input class="check" type="checkbox" ${x.status==='done'?'checked':''} data-check="${esc(x.id)}" aria-label="Marcar concluído">
+       <div class="itemmain">
+        ${x.hasMissables?`<div class="notice"><b>Atenção antes de avançar:</b> esta missão está associada a conteúdo perdível. Verifique: ${data.filter(z=>z.category==='missables'&&z.chapter===x.chapter&&z.status!=='done'&&z.status!=='lost').map(z=>esc(z.name)).join(', ')||'itens já registrados como conferidos'}.</div>`:''}
+        <button class="mission-open" type="button" data-mission-detail="${esc(x.id)}" style="display:block;border:0;background:none;color:inherit;padding:0;text-align:left;font-weight:650;font-size:inherit;cursor:pointer">${esc(x.name)} <span class="itemmeta">· Ver detalhes</span></button>
+        <div class="itemmeta">Nome original: ${esc(x.originalName||'—')}</div>
+        <div class="itemmeta">Localização: ${esc(missionLocation(x))}</div>
+        <div class="itemmeta description-field">${esc(missionDescription(x))}</div>
+        <span class="tag ${x.status==='done'?'ok':x.status==='lost'?'danger':x.status==='uncertain'?'warn':''}">${statusLabels[x.status]||'Pendente'}</span>
+       </div>
+      </div>`).join('')||'<div class="empty">Nenhuma missão encontrada com esse filtro.</div>';
+   if(selectedChapter!=='all'&&Number(selectedChapter)!==ch.n)return '';
+   return `<section class="chapter-card ${locked?'locked':''}">
+    <div class="row"><h3>Capítulo ${ch.n} — ${ch.title}</h3><span class="tag ${locked?'warn':'ok'}">${locked?'Bloqueado':done+' / '+ch.total}</span></div>
+    <div class="progress"><i style="width:${Math.round(done/ch.total*100)}%"></i></div>
+    ${locked?body:'<p>'+done+' de '+ch.total+' missões principais concluídas.</p>'+body}
+   </section>`;
+  }).join('');
+ }else{
+  const list=data.filter(x=>x.category===view).filter(x=>selectedChapter==='all'||Number(x.chapter)===Number(selectedChapter)).filter(x=>([x.name,x.originalName,x.description,x.notes,x.location].join(' ')).toLowerCase().includes(q)&&(f==='all'||x.status===f));
+  document.getElementById('items').innerHTML=list.length?list.map(x=>`
+   <div class="item">
+    <input class="check" type="checkbox" ${x.status==='done'?'checked':''} data-check="${esc(x.id)}" aria-label="Marcar concluído">
+    <div class="itemmain">
+     <div class="itemtitle">${esc(x.name)}</div>${x.originalName?'<div class="itemmeta">Nome original: '+esc(x.originalName)+'</div>':''}
+     <div class="itemmeta">Capítulo ${esc(x.chapter||'—')}${x.location?' • '+esc(x.location):''}${x.date?' • '+esc(x.date):''}${x.description?' • '+esc(x.description):''}</div>
+     <span class="tag ${x.status==='done'?'ok':x.status==='lost'?'danger':x.status==='uncertain'?'warn':''}">${statusLabels[x.status]||'A validar'}</span>
+     ${x.category==='missables'?'<span class="tag danger">Revisar perdibilidade</span>':''}
+     <select class="statusSelect" data-status="${esc(x.id)}" aria-label="Alterar status" style="margin:7px 0 0;background:#100e18;color:white;border:1px solid #342d42;border-radius:8px;padding:6px">
+      ${allowedStatusOptions(x)}
+     </select>
+    </div><button class="btn small" data-edit="${esc(x.id)}">Editar</button>
+   </div>`).join(''):'<div class="empty">Nenhum registro encontrado com esse filtro.</div>';
+ }
+ document.querySelectorAll('[data-check]').forEach(el=>el.addEventListener('change',()=>{
+  const x=data.find(i=>i.id===el.dataset.check);
+  if(x){x.status=el.checked?'done':'pending';if(x.status==='done'&&!x.date)x.date=new Date().toISOString().slice(0,10);save();if(x.category==='missions'&&x.status==='done')askMissablesForMission(x);}
+ }));
+ document.querySelectorAll('[data-status]').forEach(el=>el.addEventListener('change',()=>{
+  const x=data.find(i=>i.id===el.dataset.status);
+  if(x){x.status=x.category==='missions'?(el.value==='done'?'done':'pending'):el.value;if(x.status==='done'&&!x.date)x.date=new Date().toISOString().slice(0,10);save();if(x.category==='missions'&&x.status==='done')askMissablesForMission(x);}
+ }));
+ document.querySelectorAll('[data-mission-detail]').forEach(el=>el.addEventListener('click',()=>openMissionDetail(el.dataset.missionDetail)));
+ document.querySelectorAll('[data-edit]').forEach(el=>el.addEventListener('click',()=>openEdit(el.dataset.edit)));
+}
+function setView(v){
+  view=v;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  document.getElementById('home').classList.toggle('hidden',v!=='home');
+  document.getElementById('listView').classList.toggle('hidden',v==='home');
+  if(v!=='home')renderList(); render();
+}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)});
+document.getElementById('search').addEventListener('input',renderList);
+document.getElementById('filter').addEventListener('change',renderList);
+document.getElementById('chapterFilter').addEventListener('change',e=>{selectedChapter=e.target.value;renderList();});
+
+function askMissablesForMission(mission){
+ const linked=data.filter(x=>x.category==='missables'&&x.chapter===mission.chapter&&(x.relatedMissionId===mission.id || (mission.hasMissables&&x.status!=='done'&&x.status!=='lost'))&&x.status!=='done'&&x.status!=='lost');
+ if(!linked.length)return;
+ pendingMissableIds=linked.map(x=>x.id);
+ document.getElementById('missableConfirmText').textContent='A missão “'+mission.name+'” foi marcada como concluída. Você pegou este conteúdo perdível? '+linked.map(x=>x.name).join(', ')+'.';
+ document.getElementById('missableConfirmModal').classList.add('open');
+}
+function closeMissableConfirm(){document.getElementById('missableConfirmModal').classList.remove('open');pendingMissableIds=[];}
+document.getElementById('missableYes').onclick=()=>{pendingMissableIds.forEach(id=>{const item=data.find(x=>x.id===id);if(item){item.status='done';if(!item.date)item.date=new Date().toISOString().slice(0,10);}});save();closeMissableConfirm();};
+document.getElementById('missableNo').onclick=closeMissableConfirm;
+function openMissionDetail(id){
+ const x=data.find(i=>i.id===id&&i.category==='missions');
+ if(!x)return;
+ document.getElementById('missionDetailTitle').textContent=x.name;
+ document.getElementById('missionDetailChapter').textContent='Capítulo '+x.chapter+' • '+(x.originalName||'');
+ document.getElementById('missionMissableNotice').classList.toggle('hidden',!x.hasMissables);
+ document.getElementById('missionDetailDescription').textContent=missionDescription(x);
+ document.getElementById('missionDetailLocation').textContent=missionLocation(x);
+ document.getElementById('missionDetailStatus').value=x.status==='done'?'done':'pending';
+ document.getElementById('missionDetailModal').dataset.missionId=x.id;
+ document.getElementById('missionDetailModal').classList.add('open');
+}
+function closeMissionDetail(){document.getElementById('missionDetailModal').classList.remove('open')}
+document.getElementById('closeMissionDetail').onclick=closeMissionDetail;
+document.getElementById('missionDetailModal').addEventListener('click',e=>{if(e.target.id==='missionDetailModal')closeMissionDetail()});
+document.getElementById('missionDetailStatus').addEventListener('change',e=>{
+ const id=document.getElementById('missionDetailModal').dataset.missionId;
+ const x=data.find(i=>i.id===id&&i.category==='missions');
+ if(!x)return;
+ x.status=e.target.value==='done'?'done':'pending';
+ if(x.status==='done'&&!x.date)x.date=new Date().toISOString().slice(0,10);
+ save();
+ document.getElementById('missionDetailStatus').value=x.status;
+ if(x.status==='done')askMissablesForMission(x);
+});
+function openEdit(id){
+  const existing=id?data.find(i=>i.id===id):null;
+  if(existing?.category==='missions'){return;}
+  editing=id||null;
+  const x=id?data.find(i=>i.id===id):null;
+  document.getElementById('modalTitle').textContent=x?'Editar registro':'Adicionar registro';
+  document.getElementById('fName').value=x?.name||'';
+  const category=x?.category||view;
+  document.getElementById('fCategory').value=category;
+  document.getElementById('fCategoryLabel').textContent=categoryLabels[category]||'Registro';
+  document.getElementById('fDescription').textContent=x?.description||x?.notes||'Descrição ainda não cadastrada.';
+  document.getElementById('fStatus').value=x?.status||'pending';
+  document.getElementById('fChapter').value=x?.chapter||1;
+  document.getElementById('fLocation').value=x?.location||'';
+  document.getElementById('fDate').value=x?.date||'';
+  document.getElementById('deleteBtn').style.visibility=x?'visible':'hidden';
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('addBtn').onclick=()=>openEdit();
+document.getElementById('closeModal').onclick=closeModal;
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.getElementById('itemForm').onsubmit=e=>{
+  e.preventDefault();
+  const obj={
+    id:editing||('u'+Date.now()),name:document.getElementById('fName').value.trim(),
+    category:document.getElementById('fCategory').value,status:document.getElementById('fStatus').value,
+    chapter:Math.max(1,Number(document.getElementById('fChapter').value)||1),
+    location:document.getElementById('fLocation').value.trim(),
+    date:document.getElementById('fDate').value,description:(data.find(x=>x.id===editing)?.description||data.find(x=>x.id===editing)?.notes||'')
+  };
+  if(editing)data=data.map(x=>x.id===editing?obj:x);else data.push(obj);
+  closeModal();save();
+};
+document.getElementById('deleteBtn').onclick=()=>{
+  if(!editing)return;
+  const x=data.find(i=>i.id===editing);
+  if(confirm('Excluir "'+(x?.name||'este registro')+'"? Esta ação não pode ser desfeita, exceto por backup.')){
+    data=data.filter(i=>i.id!==editing);closeModal();save();
+  }
+};
+document.getElementById('exportBtn').onclick=()=>{
+  const blob=new Blob([JSON.stringify({app:'GTA VI Story Tracker',version:2,exportedAt:new Date().toISOString(),items:data},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gta6-story-tracker-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+document.getElementById('importBtn').onclick=()=>document.getElementById('fileInput').click();
+document.getElementById('fileInput').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const j=JSON.parse(await f.text());
+    if(!Array.isArray(j.items)||!j.items.every(x=>x&&x.id&&x.name&&x.category&&x.status))throw Error('Formato inválido');
+    if(confirm('Importar '+j.items.length+' registros? Isso substituirá o progresso atual deste aparelho.')){data=j.items;save();alert('Backup importado com sucesso.');}
+  }catch(err){alert('Não foi possível importar: arquivo inválido ou corrompido.');}
+  e.target.value='';
+};
+document.getElementById('resetBtn').onclick=()=>{
+  if(confirm('Restaurar a base inicial? Isso substituirá os registros atuais neste aparelho. Exporte um backup antes, se necessário.')){data=clone(seed);save();}
+};
+render();
+setSaveState('Dados carregados neste aparelho');
+</script></body></html>
