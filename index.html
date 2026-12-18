@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111019"><meta name="description" content="GTA VI Story Tracker — acompanhamento local de missões, atividades e colecionáveis."><meta name="referrer" content="no-referrer"><title>GTA VI — Story Tracker v1.0</title>
+<style>
+:root{--bg:#0d0c13;--panel:#171521;--panel2:#211d2d;--line:#342d42;--text:#f5f1fa;--muted:#aaa2b7;--pink:#ff4fa3;--cyan:#48d8e8;--gold:#f4c45e;--green:#68d69a;--red:#ff727c}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#512344 0,transparent 35%),radial-gradient(ellipse at 0% 30%,#173c52 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:24px}.wrap{max-width:900px;margin:auto;padding:20px 16px}.hero{border:1px solid #60405c;border-radius:22px;padding:22px;background:linear-gradient(120deg,#301b35dd,#142a3bdd),repeating-linear-gradient(135deg,#ffffff08 0 1px,transparent 1px 8px);position:relative;overflow:hidden}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(28px,7vw,44px);line-height:1;margin:9px 0 8px;letter-spacing:-1.5px}.hero h1 span{color:var(--pink)}.hero p{color:#d5cbdc;margin:0;max-width:540px} .chapter-card{background:#171521;border:1px solid var(--line);border-radius:15px;padding:14px;margin:12px 0}
+.chapter-card.locked{opacity:.72;border-style:dashed}
+.chapter-card h3{margin:0;font-size:16px}
+.chapter-card p{margin:5px 0;color:var(--muted);font-size:12px}
+.chapter-card .progress{margin:10px 0 2px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.stat,.panel{background:#171521eF;border:1px solid var(--line);border-radius:16px;padding:15px}.stat b{font-size:26px;display:block}.stat small,.muted{color:var(--muted)}.section{margin:22px 0 10px;font-size:17px}.progress{height:8px;background:#393244;border-radius:20px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));width:0}.tabs{display:flex;gap:7px;overflow:auto;padding:12px 0;position:sticky;top:0;background:#0d0c13ed;z-index:5;backdrop-filter:blur(12px)}button,select,input,textarea{font:inherit}.tab,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:12px;white-space:nowrap}.tab.active,.btn.primary{background:linear-gradient(110deg,#9e3471,#285b70);border-color:#b74b91}.btn{cursor:pointer}.btn.small{padding:7px 10px;font-size:12px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar input,.toolbar select,.field{background:#100e18;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;min-width:0}.toolbar input{flex:1;min-width:130px}.item{display:flex;gap:11px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #302a3a}.item:last-child{border-bottom:0}.check{width:22px;height:22px;accent-color:#f34b9b;flex:none;margin-top:2px}.itemmain{flex:1;min-width:0}.itemtitle{font-weight:650}.itemmeta{font-size:12px;color:var(--muted);margin-top:3px}.tag{display:inline-block;font-size:10px;border-radius:20px;padding:3px 7px;margin:5px 4px 0 0;background:#30283b;color:#d8cce4}.tag.warn{background:#4a3520;color:#ffd88a}.tag.danger{background:#4a252e;color:#ff9da5}.tag.ok{background:#1e4034;color:#9de8bc}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.hidden{display:none!important}.notice{border:1px solid #76562a;background:#332817;border-radius:14px;padding:13px;color:#ffe2a6;font-size:13px;margin:12px 0}.empty{padding:24px;text-align:center;color:var(--muted)}.bottom{position:static;background:transparent;border-top:1px solid var(--line);padding:18px 0 28px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;z-index:auto}.bottom button{font-size:12px}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:end;justify-content:center;z-index:20}.modal.open{display:flex}.sheet{background:#191623;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px;width:min(100%,600px);max-height:90vh;overflow:auto}.sheet input,.sheet select,.sheet textarea{display:block;width:100%;margin:6px 0 13px;background:#100e18;border:1px solid var(--line);color:white;border-radius:10px;padding:11px}.sheet label{font-size:12px;color:var(--muted)}.sheet h3{margin:0 0 14px}.foot{color:#8f879d;font-size:11px;margin:20px 2px}.chapter{border-left:3px solid var(--pink);padding-left:12px;margin:10px 0 16px}.dangertext{color:var(--red)}#deleteBtn{border:1px solid #7a3440;border-radius:10px;padding:10px;background:#321b25;color:#ff9da5}.statusSelect{max-width:150px}.readonly-field{background:#100e18;border:1px solid var(--line);color:#e8dfed;border-radius:10px;padding:11px;min-height:42px}.description-field{line-height:1.5;color:#d5cbdc}.mission-open:focus{outline:2px solid var(--pink);outline-offset:4px;border-radius:4px}@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wrap{padding-top:28px}.modal{align-items:center}.sheet{border-radius:20px}}
+/* Aplicativo independente: todos os estilos e scripts estão neste arquivo. */\n</style></head>
+<body><main class="wrap">
+<header class="hero"><div class="eyebrow">LEONIDA • STORY MODE COMPANION</div><h1>GTA <span>VI</span><br>STORY TRACKER</h1><p>Seu progresso, suas missões e cada item importante da campanha — organizados em um só lugar.</p><div id="saveState" style="font-size:11px;color:#9de8bc;margin-top:10px">Carregando dados…</div></header>
+<div class="tabs" id="tabs"><button class="tab active" data-view="home">Visão geral</button><button class="tab" data-view="missions">Missões</button><button class="tab" data-view="activities">Atividades</button><button class="tab" data-view="collectibles">Colecionáveis</button><button class="tab" data-view="missables">Perdíveis</button></div>
+<section id="home"><h2 class="section">Seu progresso</h2><div class="grid"><div class="stat"><b id="totalDone">—</b><small>Registros concluídos</small></div><div class="stat"><b id="totalPending">—</b><small>Pendentes / a validar</small></div><div class="stat"><b id="missableCount">—</b><small>Itens com risco de perda</small></div><div class="stat"><b id="percent">—</b><small>Progresso do catálogo cadastrado</small></div></div><div class="panel"><div class="row"><strong>Capítulo 1 — Just Like Paradise</strong><span class="tag ok">Base histórica</span></div><div class="progress"><i id="chapterBar"></i></div><div class="itemmeta" id="chapterText">Carregando histórico…</div></div><h2 class="section">Últimos registros do histórico</h2><div class="panel" id="recent"></div><div class="foot">O percentual considera somente os registros cadastrados. Não representa o percentual oficial do jogo. Seus dados ficam salvos neste navegador/aparelho. Use Exportar backup regularmente para não perder o progresso.</div></section>
+<section id="listView" class="hidden"><div class="row"><h2 class="section" id="listTitle">Missões</h2><button class="btn primary small" id="addBtn">＋ Adicionar</button></div><div class="toolbar"><select id="chapterFilter" aria-label="Selecionar capítulo"></select><input id="search" placeholder="Buscar no catálogo…"><select id="filter"><option value="all">Todos os status</option><option value="done">Concluídos</option><option value="pending">Pendentes</option><option value="uncertain">A validar</option><option value="lost">Perdidos</option></select></div><div class="panel" id="items"></div></section>
+</main><section class="wrap" style="padding-top:0;padding-bottom:8px"><h2 class="section">Dados e backup</h2><div class="bottom"><button class="btn small" id="exportBtn">Exportar backup</button><button class="btn small" id="importBtn">Importar backup</button><button class="btn small" id="resetBtn">Restaurar base</button><input id="fileInput" type="file" accept="application/json" class="hidden"></div>
+<div class="modal" id="missionDetailModal"><div class="sheet"><div class="row"><h3 id="missionDetailTitle">Missão</h3><button class="btn small" id="closeMissionDetail">Fechar</button></div><p class="itemmeta" id="missionDetailChapter"></p><div class="notice hidden" id="missionMissableNotice"><b>Atenção antes de avançar:</b> esta missão possui conteúdo perdível associado. Confira os itens pendentes antes de concluir.</div><h4>Descrição</h4><p class="description-field" id="missionDetailDescription"></p><h4>Localização</h4><p id="missionDetailLocation"></p><label for="missionDetailStatus">Status da missão</label><select id="missionDetailStatus"><option value="pending">Pendente</option><option value="done">Concluído</option></select></div></div>
+<div class="modal" id="missableConfirmModal"><div class="sheet"><h3>Você pegou o item perdível?</h3><p id="missableConfirmText" class="description-field"></p><div class="row"><button class="btn" id="missableNo">Não / ainda não</button><button class="btn primary" id="missableYes">Sim, peguei</button></div></div></div>
+<div class="modal" id="modal"><div class="sheet"><div class="row"><h3 id="modalTitle">Adicionar registro</h3><button class="btn small" id="closeModal">Fechar</button></div><form id="itemForm"><label>Nome</label><input id="fName" required><label>Identificação</label><div id="fCategoryLabel" class="readonly-field"></div><input id="fCategory" type="hidden"><label>Status</label><select id="fStatus"><option value="pending">Pendente</option><option value="done">Concluído</option><option value="uncertain">A validar</option><option value="lost">Perdido</option></select><label>Capítulo</label><input id="fChapter" type="number" min="1" max="99" value="1"><label>Localização (opcional)</label><input id="fLocation" placeholder="Ex.: Manatee Motel"><label>Data de conclusão/coleta (opcional)</label><input id="fDate" type="date"><label>Descrição da missão</label><div id="fDescription" class="readonly-field description-field">Descrição ainda não cadastrada.</div><div class="row"><button class="btn dangertext" type="button" id="deleteBtn">Excluir registro</button><button class="btn primary" type="submit">Salvar registro</button></div></form></div></div>
+<script>
+const seed = [
+{id:"story_c1_01",name:"Prólogo",originalName:"Prologue",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_02",name:"Pescaria",originalName:"Gone Fishing",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_03",name:"Prepare-se",originalName:"Gear Up",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_04",name:"Só um Arranhão",originalName:"Just A Scratch",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_05",name:"Taxas de Laboratório",originalName:"Lab Fees",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_06",name:"Atenção Indesejada",originalName:"Unwanted Attention",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_07",name:"Trabalho nos Canos",originalName:"Pipework",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_08",name:"Ei, Arnold!",originalName:"Hey Arnold!",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_09",name:"Sonhos na Ilha",originalName:"Island Dreams",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_10",name:"Feng Shui",originalName:"Feng Shui",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_11",name:"De Volta para Casa",originalName:"Coming Home",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_12",name:"Buck Me",originalName:"Buck Me",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_13",name:"Limpeza para Donnie",originalName:"Clean Up After Donnie",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_14",name:"De Volta à Terra",originalName:"Down To Earth",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_15",name:"Céu Limpo",originalName:"Clear Skies",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_16",name:"Liberação Diurna",originalName:"Day Release",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"story_c1_17",name:"Atolado",originalName:"Swamped",category:"missions",status:"pending",chapter:1,notes:""},
+{id:"m1",name:"Don Sumiu",originalName:"Don Gone",category:"missions",status:"pending",chapter:1,location:"Trailer de Donnie, em Key Lento",description:"Jason esvazia o trailer de Donnie e elimina os rastros para fazer parecer que ele deixou a região.",notes:""},
+{id:"m2",name:"Recalibragem",originalName:"Recalibration",category:"missions",status:"pending",chapter:1,location:"Casa de Jason, em Key Lento",description:"Jason e Lúcia acompanham Cal em um passeio de pesca para ajudá-lo a lidar com a perda de Donnie.",notes:""},
+{id:"m6",name:"Armadilha para Turistas",originalName:"Tourist Trap",category:"missions",status:"pending",chapter:1,location:"Praia ao sul de Key Lento",description:"Registrada como ponto de não retorno do Capítulo 1; confirme o status no jogo antes de avançar.",hasMissables:true,notes:""},
+{id:"m7",name:"Lar, Doce Lar",originalName:"Home Sweet Home",category:"missions",status:"pending",chapter:1,location:"Casa de Jason, em Key Lento",description:"Missão relacionada à saída de Jason e Lúcia de Key Lento; status a confirmar.",notes:""},
+{id:"m5",name:"Hora da Alta",originalName:"Discharge Time",category:"missions",status:"pending",chapter:1,location:"Hospital de Vice City, 2º andar, quarto 203",description:"Lúcia encontra Jason no hospital e os dois precisam escapar juntos após um ataque.",notes:""},
+{id:"story_c2_01",name:"O Que Tem na Bolsa?",originalName:"What's In The Bag?",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_02",name:"Caçador de Ambulâncias",originalName:"Ambulance Chaser",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_03",name:"Acabei de Me Mudar",originalName:"Just Moved In",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"m3",name:"Viagem com as Garotas",originalName:"Girls' Trip",category:"missions",status:"pending",chapter:2,location:"A confirmar",description:"Missão registrada como concluída no acompanhamento anterior.",notes:""},
+{id:"story_c2_05",name:"Moses",originalName:"Moses",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_06",name:"Carro do Dia a Dia",originalName:"Daily Driver",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_07",name:"Slam Dunk",originalName:"Slam Dunk",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_08",name:"Corrida para o Café da Manhã",originalName:"Breakfast Run",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_09",name:"Pausa para o Café",originalName:"Coffee Break",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_10",name:"Prazer à Tarde",originalName:"Afternoon Delight",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_11",name:"Thrillbillies",originalName:"Thrillbillies",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_12",name:"Gira o Pulso, Esmaga e Rouba",originalName:"Twist Wrist, Smash, Grab",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c2_13",name:"Fazendo Check-out",originalName:"Checking Out",category:"missions",status:"pending",chapter:2,notes:""},
+{id:"story_c3_01",name:"Bem-vindo a Vice City",originalName:"Welcome To Vice City",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_02",name:"Escolha do Revendedor",originalName:"Dealer's Choice",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_03",name:"Conheça os Heders",originalName:"Meet The Heders",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_04",name:"Procedência Duvidosa",originalName:"Dubious Provenance",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_05",name:"Mamãe Sabe Melhor",originalName:"Mami Knows Best",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_06",name:"Imóveis em South Leonida",originalName:"South Leonida Real Estate",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_07",name:"Tyrone",originalName:"Tyrone",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_08",name:"Aqui, Gatinha",originalName:"Here, Kitty Kitty",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_09",name:"Laboratórios Kitter Litter",originalName:"Kitter Litter Labs",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_10",name:"Serviço de Carro",originalName:"Car Service",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_11",name:"Destaque Principal",originalName:"Top Billing",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_12",name:"Hora da Boobie",originalName:"Boobie Time",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_13",name:"Primeiras Impressões",originalName:"First Impressions",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_14",name:"Trânsito Cruzado",originalName:"Crosstown Traffic",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_15",name:"Verificação de Crédito",originalName:"Credit Check",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_16",name:"Roube o Zorrusso para Randy",originalName:"Steal The Zorrusso For Randy",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_17",name:"Banco Nacional Sinfrontera",originalName:"Sinfrontera National Bank",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_18",name:"Especialista em Segurança",originalName:"Security Expert",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_19",name:"Viva ou Morra",originalName:"Ride Or Die",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_20",name:"Propriedade da Empresa",originalName:"Company Property",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_21",name:"O Elo Perdido",originalName:"The Missing Link",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_22",name:"Palavra de Segurança",originalName:"Safe Word",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_23",name:"Piolhos",originalName:"Cooties",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_24",name:"Emparedado",originalName:"Bricked Up",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_25",name:"Cobranças Ocultas",originalName:"Hidden Charges",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c3_26",name:"O Golpe do Cartel",originalName:"The Cartel Heist",category:"missions",status:"pending",chapter:3,notes:""},
+{id:"story_c4_01",name:"Ocean Beach",originalName:"Ocean Beach",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_02",name:"Outra Vida",originalName:"Another Life",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_03",name:"Carros da Empresa",originalName:"Company Cars",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_04",name:"Contrate um Advogado",originalName:"Lawyer Up",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_05",name:"Festa Pesada",originalName:"Party Hard",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_06",name:"Trabalho Pesado",originalName:"Heavy Lifting",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_07",name:"Foto/Sessão",originalName:"Photo/Shoot",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_08",name:"Ganhos Musculares",originalName:"Making Gainz",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_09",name:"Fique de Olho",originalName:"Watch It",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_10",name:"Injeções de Dinheiro",originalName:"Cash Injections",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_11",name:"Hora de Amador",originalName:"Amateur Hour",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_12",name:"Trabalho Sujo",originalName:"Dirty Work",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_13",name:"Bagagem Demais",originalName:"Too Much Baggage",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_14",name:"Aventuras como Babá",originalName:"Adventures In Babysitting",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_15",name:"Provas Frescas",originalName:"Fresh Evidence",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_16",name:"Jogo de Poder",originalName:"Power Play",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_17",name:"Brincadeira de Criança",originalName:"Child's Play",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_18",name:"Manchetes",originalName:"Headliners",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_19",name:"Vigilância Próxima",originalName:"Close Surveillance",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_20",name:"Método de Entrega",originalName:"Delivery Method",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_21",name:"Trabalho em Equipe",originalName:"Team Building",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_22",name:"Serviço Completo",originalName:"Fully Catered",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_23",name:"Operação VCIA",originalName:"VCIA Takedown",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_24",name:"Pôr do Sol",originalName:"Sunset",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c4_25",name:"Começando do Zero",originalName:"Starting From Zero",category:"missions",status:"pending",chapter:4,notes:""},
+{id:"story_c5_01",name:"Um Pássaro na Mão",originalName:"Bird In The Hand",category:"missions",status:"pending",chapter:5,notes:""},
+{id:"story_c5_02",name:"Tomando Liberdades",originalName:"Taking Liberties",category:"missions",status:"pending",chapter:5,notes:""},
+{id:"story_c5_03",name:"VC Baby",originalName:"VC Baby",category:"missions",status:"pending",chapter:5,notes:""},
+{id:"story_c5_04",name:"Marmita",originalName:"Doggie Bag",category:"missions",status:"pending",chapter:5,notes:""},
+{id:"story_c5_05",name:"Operação Savage Glory",originalName:"Operation Savage Glory",category:"missions",status:"pending",chapter:5,notes:""},
+{id:"story_c5_06",name:"Custódia Protetiva",originalName:"Protective Custody",category:"missions",status:"pending",chapter:5,notes:""},
+{id:"story_c5_07",name:"O Fim da Estrada",originalName:"The End Of The Road",category:"missions",status:"pending",chapter:5,notes:""},
+{id:'m4',name:'Wyman',originalName:'Wyman',category:'activities',status:"pending",chapter:2,location:'A confirmar',description:'Atividade secundária identificada no acompanhamento anterior; ponto de início a confirmar.',notes:""},
+
+{id:'a1',name:"Get Shirley's Rum",category:'activities',status:"pending",chapter:1,notes:""},
+{id:'a2',name:'Steal the Scooter',category:'activities',status:"pending",chapter:1,notes:""},
+{id:'a3',name:'Buy Lucia a Necklace',category:'activities',status:"pending",chapter:1,notes:""},
+{id:'a4',name:'Find the Lost Drugs',category:'activities',status:"pending",chapter:1,notes:""},
+{id:'a5',name:'Clock Out',category:'activities',status:"pending",chapter:1,notes:""},
+{id:'a6',name:'Ring the Bell!',category:'activities',status:"pending",chapter:1,notes:""},
+{id:'a7',name:'Pick Up Groceries',category:'activities',status:"pending",chapter:1,notes:""},
+{id:'a8',name:'Buy Flowers',category:'activities',status:"pending",chapter:1,notes:""},
+{id:'a9',name:'Get The Chop',category:'activities',status:"pending",chapter:1,notes:""},
+{id:'a10',name:"Get Lucia's Clothes",category:'activities',status:"pending",chapter:1,notes:""},
+{id:'a11',name:"Donnie's Lost Drugs",category:'activities',status:"pending",chapter:1,notes:""},
+{id:'a12',name:'Catch a Bigger Fish',category:'activities',status:"pending",chapter:1,notes:""},
+{id:'a13',name:"Kenton's Treasure Dives",category:'activities',status:"pending",chapter:1,notes:""},
+{id:'c1',name:'Macizo Cigars',category:'collectibles',status:"pending",chapter:1,notes:""},
+{id:'c2',name:"Donnie's Glasses",category:'collectibles',status:"pending",chapter:1,notes:""},
+{id:'c3',name:"Donnie's H&L .38 Revolver",category:'collectibles',status:"pending",chapter:1,notes:""},
+{id:'c4',name:'Marabunta Grande Hobo Shotgun',category:'collectibles',status:"pending",chapter:1,notes:""},
+{id:'c5',name:"Donnie's Cap",category:'collectibles',status:"pending",chapter:1,notes:""},
+{id:'c6',name:'Exclusive Knife',category:'collectibles',status:"pending",chapter:1,notes:""},
+{id:'c7',name:'Kingfishers Laird 350 Rifle',category:'collectibles',status:"pending",chapter:1,location:'Manatee Motel',notes:""},
+{id:'c8',name:'Rusty Anchor Jacket',category:'collectibles',status:"pending",chapter:1,notes:""},
+{id:'c9',name:'Photograph from Rusty Anchor',category:'collectibles',status:"pending",chapter:1,notes:""},
+{id:'c10',name:"Jason's House Personal Photographs",category:'collectibles',status:"pending",chapter:1,notes:""},
+{id:'x1',name:'Meditation with Lucia',category:'missables',status:"pending",chapter:1,notes:""},
+{id:'x2',name:'Trailer Money',category:'missables',status:"pending",chapter:1,relatedMissionId:'m6',notes:""},
+{id:'x3',name:'Andy Jacket / Rusty Anchor clothing',category:'missables',status:"pending",chapter:1,notes:""},
+// Catálogo ampliado de atividades, colecionáveis e conteúdos perdíveis (v0.9).
+{id:'act_catalog_014',name:'Search for the Skunk Ape',originalName:'Search for the Skunk Ape',category:'activities',status:"pending",chapter:1,location:'Pelican Valley / áreas de mata',description:'Investigar sinais do Skunk Ape; atividade noturna.',questGiver:'Kirk',availableAnyChapter:false},
+{id:'act_catalog_015',name:'Search for Tree Effigies',originalName:'Search for Tree Effigies',category:'activities',status:"pending",chapter:1,location:'Pelican Valley',description:'Encontrar efígies de árvore ligadas à investigação de Kirk.',questGiver:'Kirk',availableAnyChapter:false},
+{id:'act_catalog_016',name:'Help Kirk Find Mr. Mangrove',originalName:'Help Kirk Find Mr. Mangrove',category:'activities',status:"pending",chapter:1,location:'Áreas de mata de Leonida',description:'Continuar a investigação de Kirk durante a noite.',questGiver:'Kirk',availableAnyChapter:false},
+{id:'act_catalog_017',name:'Check Out McKittrick Farm',originalName:'Check Out McKittrick Farm',category:'activities',status:"pending",chapter:2,location:'McKittrick Farm',description:'Visitar a fazenda de Kyle e iniciar sua sequência de tarefas.',questGiver:'Kyle',availableAnyChapter:false},
+{id:'act_catalog_018',name:'Collect Chemicals for Kyle',originalName:'Collect Chemicals for Kyle',category:'activities',status:"pending",chapter:2,location:'McKittrick Farm e arredores',description:'Reunir produtos químicos solicitados por Kyle.',questGiver:'Kyle',availableAnyChapter:false},
+{id:'act_catalog_019',name:'Buddy? (Check on Kyle)',originalName:'Buddy? (Check on Kyle)',category:'activities',status:"pending",chapter:2,location:'McKittrick Farm',description:'Retornar para verificar Kyle e concluir a etapa da sequência.',questGiver:'Kyle',availableAnyChapter:false},
+{id:'act_catalog_020',name:'Steal Vehicles for Moses',originalName:'Steal Vehicles for Moses',category:'activities',status:"pending",chapter:2,location:'Pontos indicados por Moses',description:'Entregar veículos solicitados por Moses; inclui tarefas de entrega que podem surgir após mensagens.',questGiver:'Moses',availableAnyChapter:false},
+{id:'act_catalog_021',name:'Collect Moses’ Gift',originalName:'Collect Moses’ Gift',category:'activities',status:"pending",chapter:2,location:'Ponto de encontro de Moses',description:'Retornar para recolher o presente disponibilizado por Moses.',questGiver:'Moses',availableAnyChapter:false},
+{id:'act_catalog_022',name:'Thrillbillies',originalName:'Thrillbillies',category:'activities',status:"pending",chapter:2,location:'Mud Club',description:'Conhecer o Mud Club e iniciar a sequência de Billy.',questGiver:'Billy',availableAnyChapter:false},
+{id:'act_catalog_023',name:'Twist Wrist, Smash, Grab',originalName:'Twist Wrist, Smash, Grab',category:'activities',status:"pending",chapter:2,location:'Área indicada por Billy',description:'Acompanhar Billy em um serviço opcional.',questGiver:'Billy',availableAnyChapter:false},
+{id:'act_catalog_024',name:'Hit Avery Pawn',originalName:'Hit Avery Pawn',category:'activities',status:"pending",chapter:2,location:'Avery Pawn',description:'Executar o assalto opcional à loja de penhores.',questGiver:'Assalto opcional',availableAnyChapter:false},
+{id:'act_catalog_025',name:'Hit Kingpin Bowling',originalName:'Hit Kingpin Bowling',category:'activities',status:"pending",chapter:2,location:'Kingpin Bowling',description:'Executar o assalto opcional ao boliche.',questGiver:'Assalto opcional',availableAnyChapter:false},
+{id:'act_catalog_026',name:'Impounded Vehicle',originalName:'Impounded Vehicle',category:'activities',status:"pending",chapter:2,location:'Pátio de veículos apreendidos',description:'Recuperar o veículo apreendido conforme o marcador/aviso do jogo.',questGiver:'Veículo',availableAnyChapter:false},
+{id:'act_catalog_027',name:'Veteran Hunted',originalName:'Veteran Hunted',category:'activities',status:"pending",chapter:2,location:'Ponto de encontro de Bret',description:'Conhecer Bret e iniciar sua sequência de caça. Somente Jason.',questGiver:'Bret Vogel',availableAnyChapter:false},
+{id:'act_catalog_028',name:'Gellhorn’s Missing Tourists',originalName:'Gellhorn’s Missing Tourists',category:'activities',status:"pending",chapter:2,location:'Gellhorn area',description:'Investigar o desaparecimento de turistas.',questGiver:'Alvan',availableAnyChapter:false},
+{id:'act_catalog_029',name:'Missing Person',originalName:'Missing Person',category:'activities',status:"pending",chapter:2,location:'Trophy Room',description:'Retornar ao Trophy Room para continuar a investigação.',questGiver:'Alvan',availableAnyChapter:false},
+{id:'act_catalog_030',name:'Join a Street Race',originalName:'Join a Street Race',category:'activities',status:"pending",chapter:3,location:'Salton / marcador de corrida',description:'Participar da primeira corrida de rua de Yago.',questGiver:'Yago',availableAnyChapter:false},
+{id:'act_catalog_031',name:'Bumper to Bumper',originalName:'Bumper to Bumper',category:'activities',status:"pending",chapter:3,location:'Salton',description:'Ajudar Yago e avançar sua sequência de corridas. Somente Jason.',questGiver:'Yago',availableAnyChapter:false},
+{id:'act_catalog_032',name:'Race Against Yago',originalName:'Race Against Yago',category:'activities',status:"pending",chapter:3,location:'Salton',description:'Disputar a corrida final de Yago. A janela é temporária; faça assim que aparecer.',questGiver:'Yago',availableAnyChapter:false,hasMissables:true},
+{id:'act_catalog_033',name:'Brother to Brother',originalName:'Brother to Brother',category:'activities',status:"pending",chapter:3,location:'Local indicado por Yago',description:'Apoiar Yago e concluir sua sequência. Somente Jason.',questGiver:'Yago',availableAnyChapter:false},
+{id:'act_catalog_034',name:'Mall Rats',originalName:'Mall Rats',category:'activities',status:"pending",chapter:3,location:'Shopping / local indicado',description:'Acompanhar Billy em outro trabalho opcional.',questGiver:'Billy',availableAnyChapter:false},
+{id:'act_catalog_035',name:'Climbing the Cellerichain',originalName:'Climbing the Cellerichain',category:'activities',status:"pending",chapter:3,location:'Locais indicados por Andy',description:'Avançar a sequência de Andy em três etapas. Somente Lucia.',questGiver:'Andy',availableAnyChapter:false},
+{id:'act_catalog_036',name:'Pay the Cellerica Fee',originalName:'Pay the Cellerica Fee',category:'activities',status:"pending",chapter:3,location:'Local indicado por Andy',description:'Pagar a taxa solicitada para avançar a sequência. Somente Lucia.',questGiver:'Andy',availableAnyChapter:false},
+{id:'act_catalog_037',name:'Peach!',originalName:'Peach!',category:'activities',status:"pending",chapter:3,location:'Local indicado por Andy',description:'Participar da iniciação Cellerica. Somente Lucia.',questGiver:'Andy',availableAnyChapter:false},
+{id:'act_catalog_038',name:'Read the Label',originalName:'Read the Label',category:'activities',status:"pending",chapter:3,location:'Local indicado por Andy',description:'Recuperar a van Cellerica. Somente Lucia.',questGiver:'Andy',availableAnyChapter:false},
+{id:'act_catalog_039',name:'Puff Puff Pass',originalName:'Puff Puff Pass',category:'activities',status:"pending",chapter:3,location:'Warehouse indicado por Andy',description:'Encontrar Andy no depósito e avançar sua sequência. Somente Lucia.',questGiver:'Andy',availableAnyChapter:false},
+{id:'act_catalog_040',name:'Yasmani’s ATM Jobs',originalName:'Yasmani’s ATM Jobs',category:'activities',status:"pending",chapter:3,location:'ATMs indicados por Yasmani',description:'Executar trabalhos opcionais relacionados a caixas eletrônicos.',questGiver:'Yasmani',availableAnyChapter:false},
+{id:'act_catalog_041',name:'Yasmani’s Payday Loan Jobs',originalName:'Yasmani’s Payday Loan Jobs',category:'activities',status:"pending",chapter:3,location:'Estabelecimentos indicados por Yasmani',description:'Executar serviços ligados a empréstimos consignados.',questGiver:'Yasmani',availableAnyChapter:false},
+{id:'act_catalog_042',name:'Steal the Gold Blammer',originalName:'Steal the Gold Blammer',category:'activities',status:"pending",chapter:3,location:'Local indicado por Yasmani',description:'Roubar o veículo Gold Blammer.',questGiver:'Yasmani',availableAnyChapter:false},
+{id:'act_catalog_043',name:'Yasmani’s Bank Jobs',originalName:'Yasmani’s Bank Jobs',category:'activities',status:"pending",chapter:3,location:'Bancos indicados por Yasmani',description:'Executar trabalhos opcionais em bancos.',questGiver:'Yasmani',availableAnyChapter:false},
+{id:'act_catalog_044',name:'Tail the Security Van',originalName:'Tail the Security Van',category:'activities',status:"pending",chapter:3,location:'Rotas da van em Vice City',description:'Seguir a van de segurança para concluir a tarefa.',questGiver:'Yasmani',availableAnyChapter:false},
+{id:'act_catalog_045',name:'Randy’s Wish List',originalName:'Randy’s Wish List',category:'activities',status:"pending",chapter:3,location:'Ponto de contato de Randy',description:'Receber a lista de veículos procurados por Randy.',questGiver:'Randy',availableAnyChapter:false},
+{id:'act_catalog_046',name:'Steal the Coquette D10',originalName:'Steal the Coquette D10',category:'activities',status:"pending",chapter:3,location:'Local indicado por Randy',description:'Localizar e entregar o Coquette D10.',questGiver:'Randy',availableAnyChapter:false},
+{id:'act_catalog_047',name:'Dale Mamba',originalName:'Dale Mamba',category:'activities',status:"pending",chapter:3,location:'Local indicado por Randy',description:'Roubar o Declasse Mamba GT para Randy.',questGiver:'Randy',availableAnyChapter:false},
+{id:'act_catalog_048',name:'Mansion Thrax',originalName:'Mansion Thrax',category:'activities',status:"pending",chapter:3,location:'Mansão / local indicado por Randy',description:'Roubar o Truffade Thrax para Randy.',questGiver:'Randy',availableAnyChapter:false},
+{id:'act_catalog_049',name:'Delivery Day',originalName:'Delivery Day',category:'activities',status:"pending",chapter:3,location:'Local indicado por Randy',description:'Encontrar Randy e concluir a sequência de entregas.',questGiver:'Randy',availableAnyChapter:false},
+{id:'act_catalog_050',name:'Collect the Tempesta',originalName:'Collect the Tempesta',category:'activities',status:"pending",chapter:3,location:'Local indicado por Randy',description:'Localizar e recolher o veículo Tempesta.',questGiver:'Randy',availableAnyChapter:false},
+{id:'act_catalog_051',name:'Take Out Kitty Litter',originalName:'Take Out Kitty Litter',category:'activities',status:"pending",chapter:3,location:'Laboratório indicado por Tyrone',description:'Investigar e atacar a operação de Kitty Litter.',questGiver:'Tyrone',availableAnyChapter:false},
+{id:'act_catalog_052',name:'Spin On This',originalName:'Spin On This',category:'activities',status:"pending",chapter:3,location:'Laboratórios de Kitty Litter',description:'Concluir a sequência de fechamento dos laboratórios.',questGiver:'Tyrone',availableAnyChapter:false},
+{id:'act_catalog_053',name:'Dunk’s Robbery Tips',originalName:'Dunk’s Robbery Tips',category:'activities',status:"pending",chapter:3,location:'Ponto de encontro de Dunk',description:'Receber dicas e orientações para roubos.',questGiver:'Dunk',availableAnyChapter:false},
+{id:'act_catalog_054',name:'The Unknown Stuntman',originalName:'The Unknown Stuntman',category:'activities',status:"pending",chapter:3,location:'Local indicado por Papa Audacity',description:'Conhecer o dublê misterioso e iniciar sua sequência.',questGiver:'Papa Audacity',availableAnyChapter:false},
+{id:'act_catalog_055',name:'Trial by Tire',originalName:'Trial by Tire',category:'activities',status:"pending",chapter:3,location:'AudaCity',description:'Encontrar o engenheiro da AudaCity e avançar os desafios.',questGiver:'Papa Audacity',availableAnyChapter:false},
+{id:'act_catalog_056',name:'Quit Your Job, Sell Your House',originalName:'Quit Your Job, Sell Your House',category:'activities',status:"pending",chapter:3,location:'Local indicado por Papa Audacity',description:'Ajudar Papa Audacity em sua sequência.',questGiver:'Papa Audacity',availableAnyChapter:false},
+{id:'act_catalog_057',name:'AudaCity Stunts',originalName:'AudaCity Stunts',category:'activities',status:"pending",chapter:3,location:'AudaCity',description:'Completar desafios de acrobacias da AudaCity.',questGiver:'Papa Audacity',availableAnyChapter:false},
+{id:'act_catalog_058',name:'Catching a Whale',originalName:'Catching a Whale',category:'activities',status:"pending",chapter:3,location:'Local indicado por Papa Audacity',description:'Ajudar Papa Audacity em uma tarefa especial.',questGiver:'Papa Audacity',availableAnyChapter:false},
+{id:'act_catalog_059',name:'The Audacity',originalName:'The Audacity',category:'activities',status:"pending",chapter:3,location:'Evento AudaCity',description:'Comparecer ao lançamento e concluir a sequência.',questGiver:'Papa Audacity',availableAnyChapter:false},
+{id:'act_catalog_060',name:'The Final Flush',originalName:'The Final Flush',category:'activities',status:"pending",chapter:3,location:'Frank’s Waffles',description:'Encontrar Dr. Merle na Frank’s Waffles e concluir a tarefa.',questGiver:'Dr. Merle',availableAnyChapter:false},
+{id:'act_catalog_061',name:'Retest Freddie’s Defenses',originalName:'Retest Freddie’s Defenses',category:'activities',status:"pending",chapter:3,location:'Propriedade de Freddie, ao norte de Lake Leonida',description:'Testar novamente as defesas de Freddie.',questGiver:'Freddie',availableAnyChapter:false},
+{id:'act_catalog_062',name:'Bring Out the Chimp',originalName:'Bring Out the Chimp',category:'activities',status:"pending",chapter:3,location:'Local indicado pelo grupo Dodos',description:'Ajudar a salvar os chimpanzés.',questGiver:'Dodos Rising',availableAnyChapter:false},
+{id:'act_catalog_063',name:'Sisters of the Sea',originalName:'Sisters of the Sea',category:'activities',status:"pending",chapter:3,location:'Local indicado pelo grupo Dodos',description:'Ajudar a libertar a orca.',questGiver:'Dodos Rising',availableAnyChapter:false},
+{id:'act_catalog_064',name:'Twin Flames',originalName:'Twin Flames',category:'activities',status:"pending",chapter:3,location:'Local indicado pelo grupo Dodos',description:'Interromper a operação de fracking.',questGiver:'Dodos Rising',availableAnyChapter:false},
+{id:'act_catalog_065',name:'Dodo Rise',originalName:'Dodo Rise',category:'activities',status:"pending",chapter:3,location:'Local indicado pelo grupo Dodos',description:'Encontrar o contato dos Dodos e concluir a sequência.',questGiver:'Dodos Rising',availableAnyChapter:false},
+{id:'act_catalog_066',name:'Scarlet Sun',originalName:'Scarlet Sun',category:'activities',status:"pending",chapter:3,location:'Local indicado por Scarlet',description:'Retornar para encontrar Scarlet.',questGiver:'Scarlet',availableAnyChapter:false},
+{id:'act_catalog_067',name:'No Paws Clause',originalName:'No Paws Clause',category:'activities',status:"pending",chapter:3,location:'Ponto de início secreto; conferir guia/mapa',description:'Sequência secreta não marcada; disponibilidade apontada como perdível.',questGiver:'Furries',availableAnyChapter:false,hasMissables:true},
+{id:'act_catalog_068',name:'Mind Maze Mushroom',originalName:'Mind Maze Mushroom',category:'activities',status:"pending",chapter:3,location:'Local não confirmado no catálogo',description:'Investigar o evento secreto ligado ao cogumelo Mind Maze.',questGiver:'Easter egg',availableAnyChapter:false},
+{id:'act_catalog_069',name:'Hyde Island Kidnapping',originalName:'Hyde Island Kidnapping',category:'activities',status:"pending",chapter:3,location:'Hyde Island',description:'Investigar o evento secreto de sequestro em Hyde Island.',questGiver:'Easter egg',availableAnyChapter:false},
+{id:'act_catalog_070',name:'Attend Eddie Acosta’s Party',originalName:'Attend Eddie Acosta’s Party',category:'activities',status:"pending",chapter:4,location:'Evento de Eddie Acosta',description:'Comparecer à festa de Eddie Acosta. Somente em sessão solo.',questGiver:'Eddie Acosta',availableAnyChapter:false},
+{id:'act_catalog_071',name:'Bad Driver!',originalName:'Bad Driver!',category:'activities',status:"pending",chapter:4,location:'Vice City; marcador de Andrea',description:'Encontrar Felipe após Party Hard. A oportunidade desaparece quando Power Play começa.',questGiver:'Andrea',availableAnyChapter:false,hasMissables:true},
+{id:'act_catalog_072',name:'Dre’Quan’s Gift',originalName:'Dre’Quan’s Gift',category:'activities',status:"pending",chapter:4,location:'Local indicado por Dre’Quan',description:'Buscar o presente disponibilizado por Dre’Quan.',questGiver:'Dre’Quan',availableAnyChapter:false},
+{id:'act_catalog_073',name:'This Is a Free Call From…',originalName:'This Is a Free Call From…',category:'activities',status:"pending",chapter:4,location:'Hamlet / proximidades',description:'Buscar Shayna quando a ligação/evento temporário aparecer. Somente Lucia.',questGiver:'Shayna',availableAnyChapter:false,hasMissables:true},
+{id:'act_catalog_074',name:'That’s Where The Money Is…',originalName:'That’s Where The Money Is…',category:'activities',status:"pending",chapter:4,location:'Café indicado por Yasmani',description:'Aguardar no café e continuar a sequência de serviços.',questGiver:'Yasmani',availableAnyChapter:false},
+{id:'act_catalog_075',name:'The Last Mile: Passing the Torch',originalName:'The Last Mile: Passing the Torch',category:'activities',status:"pending",chapter:4,location:'Local indicado por Pete',description:'Recuperar o avião de Pete. Somente Jason.',questGiver:'Pilot Pete',availableAnyChapter:false},
+{id:'act_catalog_076',name:'The Last Mile: Backseat Pilot',originalName:'The Last Mile: Backseat Pilot',category:'activities',status:"pending",chapter:4,location:'Rotas de entrega de Pete',description:'Entregar pacotes como piloto. Somente Jason.',questGiver:'Pilot Pete',availableAnyChapter:false},
+{id:'act_catalog_077',name:'Pete’s Deliveries: Southpoint Airfield',originalName:'Pete’s Deliveries: Southpoint Airfield',category:'activities',status:"pending",chapter:4,location:'Southpoint Airfield',description:'Realizar entregas para Pete no aeródromo.',questGiver:'Pilot Pete',availableAnyChapter:false},
+{id:'act_catalog_078',name:'Pete’s Deliveries: Avery Allen & Co.',originalName:'Pete’s Deliveries: Avery Allen & Co.',category:'activities',status:"pending",chapter:4,location:'Avery Allen & Co.',description:'Realizar entregas para Pete no destino indicado.',questGiver:'Pilot Pete',availableAnyChapter:false},
+{id:'act_catalog_079',name:'Deliver Packages',originalName:'Deliver Packages',category:'activities',status:"pending",chapter:4,location:'Rotas de entrega de Pete',description:'Concluir entregas de pacotes. Somente Jason.',questGiver:'Pilot Pete',availableAnyChapter:false},
+{id:'act_catalog_080',name:'Scarlet Sun',originalName:'Scarlet Sun',category:'activities',status:"pending",chapter:4,location:'Local indicado por Scarlet',description:'Retornar a Scarlet caso a etapa ainda esteja pendente.',questGiver:'Scarlet',availableAnyChapter:false},
+{id:'act_catalog_081',name:'The Final Flush',originalName:'The Final Flush',category:'activities',status:"pending",chapter:1,location:'Frank’s Waffles',description:'Atividade de estranho disponível em qualquer capítulo.',questGiver:'Dr. Merle',availableAnyChapter:true},
+{id:'act_catalog_082',name:'Retest Freddie’s Defenses',originalName:'Retest Freddie’s Defenses',category:'activities',status:"pending",chapter:1,location:'Propriedade de Freddie, ao norte de Lake Leonida',description:'Atividade disponível em qualquer capítulo após desbloquear a propriedade.',questGiver:'Freddie',availableAnyChapter:true},
+{id:'act_catalog_083',name:'Dodos Rising — sequência completa',originalName:'Dodos Rising — sequência completa',category:'activities',status:"pending",chapter:1,location:'Locais dos eventos Dodos em Leonida',description:'Linha opcional com quatro etapas: Bring Out the Chimp, Sisters of the Sea, Twin Flames e Dodo Rise.',questGiver:'Dodos Rising',availableAnyChapter:true},
+{id:'col_catalog_001',name:'Kenton — tesouros dos naufrágios',originalName:'Kenton — tesouros dos naufrágios',category:'collectibles',status:"pending",chapter:1,location:'Naufrágios ao sul e leste de Key Lento; barco Huntress em Island Dreams.',description:'7 conjuntos de tesouros associados aos naufrágios; exige mergulho e detector de metais.'},
+{id:'col_catalog_002',name:'Cartas colecionáveis — 18 conjuntos',originalName:'Cartas colecionáveis — 18 conjuntos',category:'collectibles',status:"pending",chapter:1,location:'Pontos fixos espalhados por Leonida; consultar mapa interativo.',description:'Coleção de 480 cartas em 18 conjuntos. Há cartas fixas e cartas aleatórias em recipientes amarelos.'},
+{id:'col_catalog_003',name:'Descobertas subaquáticas',originalName:'Descobertas subaquáticas',category:'collectibles',status:"pending",chapter:1,location:'Pontos subaquáticos espalhados pelas Leonida Keys.',description:'33 descobertas subaquáticas; explorar com equipamento de mergulho.'},
+{id:'col_catalog_004',name:'Marcos WAiNK',originalName:'Marcos WAiNK',category:'collectibles',status:"pending",chapter:1,location:'Marcos espalhados pelo mapa de Leonida.',description:'Escanear marcos com o aplicativo WAiNK; existem 31 marcos nomeados e o desafio exige 100 locais escaneados.'},
+{id:'col_catalog_005',name:'Revistas, livros e quadrinhos',originalName:'Revistas, livros e quadrinhos',category:'collectibles',status:"pending",chapter:1,location:'Casas, lojas, locais de atividade e outros pontos de Leonida.',description:'Coleção de publicações; 30 de 34 são suficientes para o requisito de 100%.'},
+{id:'col_catalog_006',name:'Meditações',originalName:'Meditações',category:'collectibles',status:"pending",chapter:1,location:'Pontos de meditação espalhados por Leonida; um ponto na varanda da casa de Jason é exclusivo do Capítulo 1.',description:'18 pontos de meditação; 15 bastam para 100%. Alguns pontos contam para ambos os protagonistas.'},
+{id:'col_catalog_007',name:'Flamingos de cocaína',originalName:'Flamingos de cocaína',category:'collectibles',status:"pending",chapter:1,location:'Espalhados pelo mapa de Leonida.',description:'125 flamingos; 100 são suficientes para o requisito de 100%.'},
+{id:'col_catalog_008',name:'Veículos — catálogo WAiNK',originalName:'Veículos — catálogo WAiNK',category:'collectibles',status:"pending",chapter:1,location:'Veículos encontrados nas ruas, estradas, água e ar.',description:'Escanear modelos de veículos; 200 de 277 modelos-base bastam para 100%.'},
+{id:'col_catalog_009',name:'Animais estudados',originalName:'Animais estudados',category:'collectibles',status:"pending",chapter:1,location:'Fauna em diferentes biomas de Leonida.',description:'Estudar 100 de 255 animais usando binóculos; não é necessário caçar.'},
+{id:'col_catalog_010',name:'Estilos e itens de aparência',originalName:'Estilos e itens de aparência',category:'collectibles',status:"pending",chapter:1,location:'Lojas, revistas e pontos de personalização.',description:'Conjunto de estilos descobertos: roupas de revista, tatuagens e relógios.'},
+{id:'col_catalog_011',name:'Armas padrão',originalName:'Armas padrão',category:'collectibles',status:"pending",chapter:1,location:'Lojas, missões, esconderijos e locais de exploração.',description:'Encontrar 50 de 66 armas padrão para o requisito de 100%.'},
+{id:'col_catalog_012',name:'Cartas do Starlet Motel — Vicki e Victor',originalName:'Cartas do Starlet Motel — Vicki e Victor',category:'collectibles',status:"pending",chapter:2,location:'Vicki: escritório do motel; Victor: cozinha do motel.',description:'Duas cartas específicas deixam de poder ser recolhidas após o Capítulo 2: Vicki (#82) e Victor Maravilla (#48).'},
+{id:'col_catalog_013',name:'Morangos mutantes de Kyle',originalName:'Morangos mutantes de Kyle',category:'collectibles',status:"pending",chapter:2,location:'McKittrick Farm.',description:'Recolher o item de melhoria enquanto a bandeja ainda estiver disponível.'},
+{id:'col_catalog_014',name:'Murais 1010 e fotos Snapmatic',originalName:'Murais 1010 e fotos Snapmatic',category:'collectibles',status:"pending",chapter:3,location:'Murais 1010 em Vice City; consultar mapa após ver a publicação.',description:'Ver a publicação Snapmatic no início do capítulo para habilitar o registro das fotos dos murais.'},
+{id:'col_catalog_015',name:'Revistas do apartamento Bayside',originalName:'Revistas do apartamento Bayside',category:'collectibles',status:"pending",chapter:3,location:'Apartamento Bayside.',description:'Recolher publicações no apartamento antes de perder acesso ao imóvel; cópias alternativas existem em outros locais.'},
+{id:'col_catalog_016',name:'Dragon Gate Furia',originalName:'Dragon Gate Furia',category:'collectibles',status:"pending",chapter:4,location:'Entrada do Y Hotel, ao sair pela manhã.',description:'Veículo especial que pode aparecer estacionado em frente ao hotel; recolher antes do fim do Capítulo 4.'},
+{id:'col_catalog_017',name:'Vanessa’s Growler',originalName:'Vanessa’s Growler',category:'collectibles',status:"pending",chapter:3,location:'Garagem de Vanessa; Vice City.',description:'Veículo especial associado a senha de laptop e abertura de garagem; fontes divergem sobre o prazo exato. Recolher antes de The Cartel Heist por segurança.'},
+{id:'col_catalog_018',name:'Gentrifier Comet',originalName:'Gentrifier Comet',category:'collectibles',status:"pending",chapter:3,location:'Área do laboratório Salton Kitty Litter.',description:'Veículo especial ligado à sequência de ovos e antena após destruir o laboratório Salton Kitty Litter.'},
+{id:'col_catalog_019',name:'Publicações da casa de Jason',originalName:'Publicações da casa de Jason',category:'collectibles',status:"pending",chapter:1,location:'Quarto, sala, galpão e deck da casa de Jason em Key Lento.',description:'Recolher revistas e livros da casa antes de perder acesso; existem cópias alternativas de todos os títulos.'},
+{id:'col_catalog_020',name:'Dinheiro de Donnie — Gone Fishing',originalName:'Dinheiro de Donnie — Gone Fishing',category:'collectibles',status:"pending",chapter:1,location:'Trailer branco e vermelho à esquerda do caminho no acampamento.',description:'Dinheiro opcional no trailer branco e vermelho na saída do acampamento.'},
+{id:'col_catalog_021',name:'Armas e itens únicos de missão',originalName:'Armas e itens únicos de missão',category:'collectibles',status:"pending",chapter:1,location:'Locais específicos das missões; verificar aviso individual antes de concluir.',description:'Itens únicos encontrados durante missões podem desaparecer ao encerrar a missão; conferir baús, porta-malas e cômodos antes de sair.'},
+{id:'miss_catalog_001',name:'Donnie’s cash — Gone Fishing',originalName:'Donnie’s cash — Gone Fishing',category:'missables',status:"pending",chapter:1,location:'Trailer no acampamento de Gone Fishing.',description:'Dinheiro opcional no trailer branco e vermelho à esquerda do caminho ao sair do acampamento.',relatedMissionId:'Gone Fishing',certainty:'confirmed'},
+{id:'miss_catalog_002',name:'Donnie’s H&L .38 Revolver',originalName:'Donnie’s H&L .38 Revolver',category:'missables',status:"pending",chapter:1,location:'Porta-malas do carro durante Don Gone.',description:'Abrir o porta-malas do carro de Donnie e recolher o revólver antes de destruir o veículo.',relatedMissionId:'Don Gone',certainty:'confirmed'},
+{id:'miss_catalog_003',name:'Get Shirley’s Rum',originalName:'Get Shirley’s Rum',category:'missables',status:"pending",chapter:1,location:'Casa de Shirley, Key Lento.',description:'Favor exclusivo do Capítulo 1; desaparece quando Tourist Trap começa.',relatedMissionId:'Tourist Trap',certainty:'confirmed'},
+{id:'miss_catalog_004',name:'Steal the Scooter',originalName:'Steal the Scooter',category:'missables',status:"pending",chapter:1,location:'Key Lento.',description:'Favor exclusivo do Capítulo 1; desaparece quando Tourist Trap começa.',relatedMissionId:'Tourist Trap',certainty:'confirmed'},
+{id:'miss_catalog_005',name:'Ring the Bell!',originalName:'Ring the Bell!',category:'missables',status:"pending",chapter:1,location:'Rusty Anchor, Key Lento.',description:'Oportunidade noturna de Cal; conferir antes de encontrar Brian no início de Swamped.',relatedMissionId:'Swamped',certainty:'reported'},
+{id:'miss_catalog_006',name:'Meditação na varanda de Jason',originalName:'Meditação na varanda de Jason',category:'missables',status:"pending",chapter:1,location:'Varanda da casa de Jason.',description:'Interação disponível na manhã após Down to Earth; desaparece após o Capítulo 1.',relatedMissionId:'Tourist Trap',certainty:'confirmed'},
+{id:'miss_catalog_007',name:'Andy’s Jacket — Home Sweet Home',originalName:'Andy’s Jacket — Home Sweet Home',category:'missables',status:"pending",chapter:1,location:'Sequência Home Sweet Home.',description:'Relato de obtenção ligado a telefonar para Andy durante a fuga e chegar ao carro sem ser visto; evidência limitada.',relatedMissionId:'m7',certainty:'reported'},
+{id:'miss_catalog_008',name:'Ambulance Chaser',originalName:'Ambulance Chaser',category:'missables',status:"pending",chapter:2,location:'Ambulância no Capítulo 2.',description:'Concluir antes de Slam Dunk; depois a ambulância é encontrada pela polícia e a atividade desaparece.',relatedMissionId:'Slam Dunk',certainty:'confirmed'},
+{id:'miss_catalog_009',name:'Carta de Vicki (#82)',originalName:'Carta de Vicki (#82)',category:'missables',status:"pending",chapter:2,location:'Escritório do Starlet Motel.',description:'Carta no escritório do Starlet Motel; deixa de estar acessível após o Capítulo 2.',relatedMissionId:'Checking Out',certainty:'confirmed'},
+{id:'miss_catalog_010',name:'Carta de Victor Maravilla (#48)',originalName:'Carta de Victor Maravilla (#48)',category:'missables',status:"pending",chapter:2,location:'Cozinha do Starlet Motel.',description:'Carta na cozinha do Starlet Motel; deixa de estar acessível após o Capítulo 2.',relatedMissionId:'Checking Out',certainty:'confirmed'},
+{id:'miss_catalog_011',name:'Morangos mutantes de Kyle',originalName:'Morangos mutantes de Kyle',category:'missables',status:"pending",chapter:2,location:'McKittrick Farm.',description:'A bandeja pode esgotar; recolher durante a sequência de Kyle.',relatedMissionId:'act_catalog_017',certainty:'reported'},
+{id:'miss_catalog_012',name:'Race Against Yago',originalName:'Race Against Yago',category:'missables',status:"pending",chapter:3,location:'Salton.',description:'Corrida com janela temporária; iniciar assim que o marcador aparecer.',relatedMissionId:'act_catalog_032',certainty:'confirmed'},
+{id:'miss_catalog_013',name:'Murais 1010 — publicação Snapmatic',originalName:'Murais 1010 — publicação Snapmatic',category:'missables',status:"pending",chapter:3,location:'Snapmatic e murais 1010 em Vice City.',description:'Ver a publicação Snapmatic no início do capítulo antes que expire; só então as fotos contam.',relatedMissionId:'Welcome to Vice City',certainty:'confirmed'},
+{id:'miss_catalog_014',name:'Vanessa’s Growler',originalName:'Vanessa’s Growler',category:'missables',status:"pending",chapter:3,location:'Garagem de Vanessa.',description:'Obter senha do laptop, abrir garagem e levar o carro antes de The Cartel Heist; prazo exato diverge entre guias.',relatedMissionId:'The Cartel Heist',certainty:'reported'},
+{id:'miss_catalog_015',name:'Gentrifier Comet',originalName:'Gentrifier Comet',category:'missables',status:"pending",chapter:3,location:'Área do laboratório Salton Kitty Litter.',description:'Após destruir o laboratório Salton Kitty Litter, acompanhar a sequência do ovo e antena e pegar o carro antes que o corretor saia.',relatedMissionId:'Take Out Kitty Litter',certainty:'reported'},
+{id:'miss_catalog_016',name:'Bad Driver!',originalName:'Bad Driver!',category:'missables',status:"pending",chapter:4,location:'Vice City; marcador de Andrea.',description:'Desbloqueia após Party Hard e desaparece quando Power Play começa.',relatedMissionId:'Power Play',certainty:'confirmed'},
+{id:'miss_catalog_017',name:'This Is a Free Call From…',originalName:'This Is a Free Call From…',category:'missables',status:"pending",chapter:4,location:'Hamlet e proximidades.',description:'Evento temporário de Shayna; buscar quando a ligação aparecer. Somente Lucia.',relatedMissionId:'Sunset',certainty:'confirmed'},
+{id:'miss_catalog_018',name:'Dragon Gate Furia',originalName:'Dragon Gate Furia',category:'missables',status:"pending",chapter:4,location:'Y Hotel.',description:'Veículo pode aparecer em frente ao Y Hotel; recolher antes de encerrar o Capítulo 4.',relatedMissionId:'Sunset',certainty:'reported'},
+{id:'miss_catalog_019',name:'No Paws Clause',originalName:'No Paws Clause',category:'missables',status:"pending",chapter:3,location:'Local secreto não confirmado.',description:'Linha secreta indicada como perdível por guia; ponto e condição precisam de conferência no mapa.',relatedMissionId:'act_catalog_052',certainty:'reported'},
+
+// Expansão v0.9: conteúdos adicionais dos capítulos 2 a 5.
+{id:'act_v08_201',name:'How Do I Look?',originalName:'How Do I Look?',category:'activities',status:"pending",chapter:2,location:'Starlet Motel, Port Gellhorn',description:'Tarefa opcional de Lúcia relacionada à estadia no motel. Resolver antes de deixar o Starlet Motel.',questGiver:'Lúcia'},
+{id:'act_v08_202',name:'New Look',originalName:'New Look',category:'activities',status:"pending",chapter:2,location:'Starlet Motel e lojas de Port Gellhorn',description:'Atividade opcional ligada à mudança de visual de Lúcia durante a estadia no motel.',questGiver:'Lúcia'},
+{id:'act_v08_203',name:'Behind on Payments',originalName:'Behind on Payments',category:'activities',status:"pending",chapter:2,location:'Recepção do Starlet Motel',description:'Regularizar a conta do motel. Pagar a dívida ajuda a recuperar o colar de Lúcia.',questGiver:'Lúcia'},
+{id:'act_v08_204',name:'Pick Up a Gun',originalName:'Pick Up a Gun',category:'activities',status:"pending",chapter:2,location:'Gellhorn Outfitters, Port Gellhorn',description:'Obter uma arma após Girls’ Trip; comprar na loja ou retirar uma arma disponível no armário.',questGiver:'Lúcia'},
+{id:'act_v08_205',name:'Pool at Delights Cabaret',originalName:'Pool at Delights Cabaret',category:'activities',status:"pending",chapter:2,location:'Delights Cabaret, Port Gellhorn',description:'Voltar ao cabaré depois de Afternoon Delight e jogar uma partida de sinuca; atividade com janela limitada à estadia na região.',questGiver:'Atividade opcional'},
+{id:'act_v08_301',name:'Dubious Provenance — partes 2 e 3',originalName:'Dubious Provenance',category:'activities',status:"pending",chapter:3,location:'Contato de Benedict Halifax, Vice City',description:'Retornar a Halifax e concluir as etapas seguintes da negociação da estátua antes do encerramento do capítulo.',questGiver:'Benedict Halifax'},
+{id:'act_v08_302',name:'That’s Where the Money Is… — cofres',originalName:'That’s Where the Money Is…',category:'activities',status:"pending",chapter:3,location:'Oito cofres bancários espalhados por Leonida',description:'Localizar e abrir os oito cofres associados à sequência de Yasmani. A atividade pode continuar em capítulos posteriores.',questGiver:'Yasmani',availableAnyChapter:true},
+{id:'act_v08_303',name:'Jewelry, ATM e payday loan jobs',originalName:'Yasmani jobs',category:'activities',status:"pending",chapter:3,location:'Estabelecimentos indicados por Yasmani em Vice City',description:'Executar os trabalhos opcionais de joalherias, caixas eletrônicos e empréstimos para avançar a linha de Yasmani.',questGiver:'Yasmani',availableAnyChapter:true},
+{id:'act_v08_401',name:'Collect Felipe’s Gift',originalName:'Collect Felipe’s Gift',category:'activities',status:"pending",chapter:4,location:'Millport e capela próxima ao cemitério Lost Heaven',description:'Se Felipe foi poupado em Bad Driver!, retornar para recolher o veículo que ele deixa como presente.',questGiver:'Andrea / Felipe'},
+{id:'act_v08_402',name:'Passing the Torch',originalName:'Passing the Torch',category:'activities',status:"pending",chapter:4,location:'Sundown Private Airfield',description:'Iniciar a sequência de Pilot Pete. Conferir a sala dos fundos do hangar antes de sair para não deixar o rifle exclusivo para trás.',questGiver:'Pilot Pete'},
+{id:'act_v08_403',name:'Pete’s Deliveries',originalName:'Pete’s Deliveries',category:'activities',status:"pending",chapter:4,location:'Aeródromos de Mariana, Kelly e Leonard Counties',description:'Realizar as entregas de pacotes de Pilot Pete com Jason. As entregas podem ter prazos no jogo.',questGiver:'Pilot Pete'},
+{id:'act_v08_404',name:'Eddie Acosta’s Party',originalName:'Attend Eddie Acosta’s Party',category:'activities',status:"pending",chapter:4,location:'Heathcliff Heights, Vice City',description:'Comparecer ao evento de Eddie Acosta e acompanhar a oportunidade opcional.',questGiver:'Eddie Acosta'},
+{id:'act_v08_405',name:'Bank Vault Jobs',originalName:'Bank Vault Jobs',category:'activities',status:"pending",chapter:4,location:'Café Orquídea e cofres de Vice City',description:'Continuar os trabalhos de cofres associados a Yasmani, desbloqueados após VCIA Takedown.',questGiver:'Yasmani',availableAnyChapter:true},
+{id:'col_v08_201',name:'Carta de Bryson Powers',originalName:'Bryson Powers Card',category:'collectibles',status:"pending",chapter:2,location:'Lavanderia do Starlet Motel, sobre a máquina de lavar',description:'Carta colecionável que deve ser recolhida antes de deixar o Starlet Motel ao iniciar Checking Out.'},
+{id:'col_v08_202',name:'Revista Help Me Help You Help Me',originalName:'Help Me Help You Help Me',category:'collectibles',status:"pending",chapter:2,location:'Recepção do Starlet Motel',description:'Publicação disponível durante a estadia no motel; recolher antes de Checking Out.'},
+{id:'col_v08_203',name:'Revista The Wizard Wang',originalName:'The Wizard Wang',category:'collectibles',status:"pending",chapter:2,location:'Cafeteria do Starlet Motel, balcão próximo à janela e ao rádio',description:'Publicação disponível durante a estadia no motel; recolher antes de Checking Out.'},
+{id:'col_v08_301',name:'Publicação Passion B.C.',originalName:'Passion B.C.',category:'collectibles',status:"pending",chapter:3,location:'Apartamento Bayside, Vice City',description:'Revista localizada no apartamento; pegar antes de perder acesso ao imóvel na mudança do capítulo.'},
+{id:'col_v08_302',name:'Publicação Two Pricks in the Bush',originalName:'Two Pricks in the Bush',category:'collectibles',status:"pending",chapter:3,location:'Apartamento Bayside, Vice City',description:'Revista localizada no apartamento; pegar antes de perder acesso ao imóvel na mudança do capítulo.'},
+{id:'col_v08_303',name:'Carta do conjunto de Doggie Bag',originalName:'Doggie Bag collectible card',category:'collectibles',status:"pending",chapter:5,location:'Durante a missão Doggie Bag; verificar o ponto de coleta antes de sair da área',description:'Uma carta colecionável é indicada em guias como disponível durante Doggie Bag. O ponto exato deve ser confirmado no jogo.'},
+{id:'miss_v08_201',name:'Carta de Bryson Powers — Starlet Motel',originalName:'Bryson Powers Card',category:'missables',status:"pending",chapter:2,location:'Lavanderia do Starlet Motel, sobre a máquina de lavar',description:'Recolher antes de iniciar Checking Out, quando o acesso ao motel termina.',relatedMissionId:'Checking Out',certainty:'confirmed'},
+{id:'miss_v08_202',name:'Revistas do Starlet Motel',originalName:'Starlet Motel magazines',category:'missables',status:"pending",chapter:2,location:'Recepção e cafeteria do Starlet Motel',description:'Ler ou recolher Help Me Help You Help Me e The Wizard Wang antes de Checking Out. Existem cópias alternativas em outros locais segundo alguns guias.',relatedMissionId:'Checking Out',certainty:'confirmed'},
+{id:'miss_v08_203',name:'Dança privada de Vicki',originalName:'Vicki’s private dance',category:'missables',status:"pending",chapter:2,location:'Delights Cabaret, logo após Girls’ Trip',description:'Voltar ao Delights Cabaret imediatamente após Girls’ Trip para assistir à dança opcional de Vicki.',relatedMissionId:'Girls’ Trip',certainty:'reported'},
+{id:'miss_v08_204',name:'Espingarda durante Checking Out',originalName:'Checking Out shotgun',category:'missables',status:"pending",chapter:2,location:'Sobre a cama durante a missão Checking Out',description:'Recolher a espingarda antes de iniciar o confronto e deixar o quarto.',relatedMissionId:'Checking Out',certainty:'reported'},
+{id:'miss_v08_301',name:'Pistola de Monty',originalName:'Monty’s pistol',category:'missables',status:"pending",chapter:3,location:'Sala de fotografia durante The Missing Link',description:'Recolher a pistola no chão da sala de fotografia durante a missão.',relatedMissionId:'The Missing Link',certainty:'confirmed'},
+{id:'miss_v08_302',name:'Kalinga .50 de Gil e dinheiro do cofre',originalName:'Gil’s Kalinga .50 and cash',category:'missables',status:"pending",chapter:3,location:'Cofre de treino durante Safe Word',description:'Abrir o cofre de treino e recolher a arma exclusiva e o dinheiro antes de sair.',relatedMissionId:'Safe Word',certainty:'confirmed'},
+{id:'miss_v08_303',name:'Bolsa vermelha de Boobie',originalName:'Boobie’s red bag',category:'missables',status:"pending",chapter:3,location:'Primeira sala durante Bricked Up',description:'Recolher a bolsa vermelha sobre a mesa para obter o dinheiro opcional antes de avançar.',relatedMissionId:'Bricked Up',certainty:'confirmed'},
+{id:'miss_v08_304',name:'Relógio de Benedict Halifax',originalName:'Dubious Provenance watch',category:'missables',status:"pending",chapter:3,location:'Encontro com Benedict Halifax durante Dubious Provenance',description:'Aceitar a troca pela estátua na primeira oportunidade para receber o relógio; guias relatam que recusar pode impedir a obtenção.',relatedMissionId:'Dubious Provenance',certainty:'reported'},
+{id:'miss_v08_305',name:'Carga intacta de Company Property',originalName:'Company Property cargo',category:'missables',status:"pending",chapter:3,location:'Caminhão durante Company Property',description:'Manter todas as caixas na carga para preservar o bônus de desempenho e a quantidade de cargas disponível na sequência.',relatedMissionId:'Company Property',certainty:'reported'},
+{id:'miss_v08_401',name:'Rifle KZ-59 de Pilot Pete',originalName:'Pilot Pete’s KZ-59',category:'missables',status:"pending",chapter:4,location:'Sala dos fundos do hangar em Sundown Private Airfield, durante Passing the Torch',description:'Entrar pela porta vermelha e pegar o rifle sobre a mesa antes de embarcar no avião.',relatedMissionId:'Passing the Torch',certainty:'reported'},
+{id:'miss_v08_402',name:'LMG-6 de Francisco',originalName:'Francisco’s LMG-6',category:'missables',status:"pending",chapter:4,location:'Área do tiroteio final durante VCIA Takedown, próximo ao caminhão acidentado',description:'Pegar a arma no chão antes de entrar na van de fuga.',relatedMissionId:'VCIA Takedown',certainty:'confirmed'},
+{id:'miss_v08_403',name:'Carro de Felipe — Impaler',originalName:'Felipe’s Impaler',category:'missables',status:"pending",chapter:4,location:'Capela próxima ao cemitério Lost Heaven, Millport',description:'Só fica disponível como presente se Felipe for poupado em Bad Driver!; concluir Collect Felipe’s Gift.',relatedMissionId:'Bad Driver!',certainty:'reported'},
+{id:'miss_v08_501',name:'Salvar antes de Protective Custody',originalName:'Manual save before Protective Custody',category:'missables',status:"pending",chapter:5,location:'Menu de pausa → Game → Save Game',description:'Criar um slot manual separado antes de iniciar a sequência final para poder rever decisões e finais. É uma recomendação de segurança, não um item colecionável.',relatedMissionId:'Protective Custody',certainty:'confirmed'},
+{id:'miss_v08_502',name:'Reserva Family Savings para o final',originalName:'Family Savings ending condition',category:'missables',status:"pending",chapter:5,location:'Aplicativo BuckMe / Family Savings',description:'Se estiver buscando a rota de final que exige $2.000.000, confira o saldo antes de avançar para a sequência final. O valor é condição de rota, não um colecionável.',relatedMissionId:'Protective Custody',certainty:'reported'},
+
+];
+const labels={missions:'Missões principais',activities:'Atividades secundárias',collectibles:'Colecionáveis e itens',missables:'Conteúdo perdível'};
+const statusLabels={done:'Concluído',pending:'Pendente',uncertain:'A validar',lost:'Perdido'};
+const categoryLabels={missions:'Missão principal',activities:'Atividade secundária',collectibles:'Colecionável / item',missables:'Conteúdo perdível'};
+const chapterAreas={1:'Leonida Keys',2:'Port Gellhorn',3:'Vice City',4:'Vice City',5:'Vice City e Leonida'};
+const missionSummaries={
+'Prologue':'Lúcia conhece sua conselheira durante o início da história.',
+'Gone Fishing':'Jason e Donnie realizam uma operação de contrabando.',
+'Gear Up':'Jason compra uma arma longa para o trabalho.',
+'Just A Scratch':'Jason leva seu Ganado para conserto.',
+'Lab Fees':'Jason cobra valores de aluguel.',
+'Unwanted Attention':'Cal e Jason seguem para Hamlet.',
+'Pipework':'Jason realiza um serviço de manutenção.',
+'Hey Arnold!':'Brian, Jason e Cal procuram um intermediário.',
+'Island Dreams':'Jason pratica mergulho.',
+'Feng Shui':'Jason e Cal reorganizam móveis.',
+'Coming Home':'Jason reencontra Lúcia.',
+'Buck Me':'Jason e Lúcia lidam com assuntos bancários.',
+'Clean Up After Donnie':'Jason recupera uma encomenda para Donnie.',
+'Down To Earth':'Jason e Lúcia fazem um serviço de contrabando.',
+'Clear Skies':'Jason e Donnie visitam um grupo de motociclistas.',
+'Day Release':'Mattia, Jason e Lúcia saem juntos.',
+'Swamped':'Jason, Brian e Lorrie encontram os Kingfishers.',
+'Recalibration':'Jason e Lúcia passam um tempo com Cal.',
+'Tourist Trap':'Jason e Lúcia aceitam um trabalho de retirada.',
+'Home Sweet Home':'Lúcia retorna à casa de Jason.',
+'Discharge Time':'Lúcia visita Jason no hospital.'
+};
+function missionHasPendingMissables(m){return data.some(z=>z.category==='missables'&&z.status!=='done'&&z.status!=='lost'&&(z.relatedMissionId===m.id||z.relatedMissionId===m.originalName||z.relatedMissionId===m.name));}
+function missionDescription(x){return x.description||missionSummaries[x.originalName]||'Resumo detalhado desta missão ainda não foi confirmado. Consulte o objetivo exibido no jogo.'}
+function missionLocation(x){return x.location||('Área geral: '+(chapterAreas[Number(x.chapter)]||'a confirmar')+' (ponto exato de início não confirmado).')}
+function allowedStatusOptions(x){const opts=x.category==='activities'||x.category==='missables'?[['pending','Pendente'],['done','Concluído'],['lost','Perdido']]:[['pending','Pendente'],['done','Concluído']];return opts.map(([k,v])=>`<option value="${k}" ${x.status===k?'selected':''}>${v}</option>`).join('')}
+const STORE='gta6tracker_v3_clean';
+let data=load(), view='home', editing=null, selectedChapter='1', pendingMissableIds=[];
+
+function clone(v){return JSON.parse(JSON.stringify(v))}
+function load(){
+  // Versão limpa: inicia um catálogo novo, sem importar progresso, notas,
+  // datas ou registros personalizados das versões anteriores.
+  try { return clone(seed); } catch(e) { return []; }
+}
+function save(){
+  try { localStorage.setItem(STORE,JSON.stringify(data)); setSaveState('Salvo neste aparelho'); }
+  catch(e){ setSaveState('Não foi possível salvar automaticamente. Exporte um backup.',true); }
+  render();
+}
+function setSaveState(msg,error=false){
+  let el=document.getElementById('saveState');
+  if(el){el.textContent=msg;el.style.color=error?'#ff9da5':'#9de8bc';}
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function counts(){
+  const done=data.filter(x=>x.status==='done').length;
+  const pending=data.filter(x=>x.status!=='done').length;
+  const risks=data.filter(x=>x.category==='missables'&&x.status!=='done').length;
+  return {done,pending,risks,pct:data.length?Math.round(done/data.length*100):0};
+}
+function render(){
+  const c=counts();
+  document.getElementById('totalDone').textContent=c.done;
+  document.getElementById('totalPending').textContent=c.pending;
+  document.getElementById('missableCount').textContent=c.risks;
+  document.getElementById('percent').textContent=c.pct+'%';
+  const active=unlockedChapter(), ch=data.filter(x=>x.category==='missions'&&Number(x.chapter)===active), cd=ch.filter(x=>x.status==='done').length;
+  document.getElementById('chapterBar').style.width=(ch.length?cd/ch.length*100:0)+'%';
+  document.querySelector('#home .panel .row strong').textContent='Capítulo '+active+' — '+chapterInfo[active-1].title;
+  document.getElementById('chapterText').textContent=cd+' de '+ch.length+' missões principais do capítulo atual concluídas.';
+  document.getElementById('recent').innerHTML=data.filter(x=>x.status==='done').slice(-5).reverse().map(x=>`<div class="item"><div class="itemmain"><div class="itemtitle">${esc(x.name)}</div>${x.originalName?'<div class="itemmeta">Nome original: '+esc(x.originalName)+'</div>':''}<div class="itemmeta">${labels[x.category]||'Registro'} • Capítulo ${esc(x.chapter||'—')}</div></div><span class="tag ok">Concluído</span></div>`).join('')||'<div class="empty">Nenhum registro concluído.</div>';
+  if(view!=='home') renderList();
+}
+const chapterInfo=[
+ {n:1,title:'Just Like Paradise',total:22},
+ {n:2,title:'Paradise Lost',total:13},
+ {n:3,title:'Tits Ass Drug Money',total:26},
+ {n:4,title:'Vice City, Baby',total:25},
+ {n:5,title:'Top of the World, Ma',total:7}
+];
+function unlockedChapter(){
+ let unlocked=1;
+ for(let n=1;n<5;n++){
+  const missions=data.filter(x=>x.category==='missions'&&Number(x.chapter)===n);
+  if(missions.length===chapterInfo[n-1].total&&missions.every(x=>x.status==='done')) unlocked=n+1;
+  else break;
+ }
+ return unlocked;
+}
+function renderList(){
+ const q=document.getElementById('search').value.toLowerCase();
+ let f=document.getElementById('filter').value;
+ document.getElementById('listTitle').textContent=labels[view];
+ const chapterSelect=document.getElementById('chapterFilter');
+ if(chapterSelect){chapterSelect.innerHTML=chapterInfo.map(ch=>`<option value="${ch.n}">Capítulo ${ch.n} — ${ch.title}</option>`).join('');if(!chapterInfo.some(ch=>String(ch.n)===String(selectedChapter)))selectedChapter='1';chapterSelect.value=selectedChapter;}
+ chapterSelect?.classList.toggle('hidden',!['missions','activities','collectibles','missables'].includes(view));
+ document.getElementById('addBtn').classList.toggle('hidden',view==='missions');
+ document.getElementById('filter').innerHTML=view==='missions'?'<option value="all">Todos os status</option><option value="done">Concluídas</option><option value="pending">Pendentes</option>':'<option value="all">Todos os status</option><option value="done">Concluídos</option><option value="pending">Pendentes</option><option value="uncertain">A validar</option><option value="lost">Perdidos</option>';
+ if(view==='missions'&& !['all','done','pending'].includes(f)){document.getElementById('filter').value='all';f='all';}
+ if(view==='missions'){
+  const unlocked=unlockedChapter();
+  document.getElementById('items').innerHTML=chapterInfo.map(ch=>{
+   const all=data.filter(x=>x.category==='missions'&&Number(x.chapter)===ch.n);
+   const done=all.filter(x=>x.status==='done').length;
+   const locked=ch.n>unlocked;
+   const filtered=all.filter(x=>([x.name,x.originalName,x.description,x.notes,x.location].join(' ')).toLowerCase().includes(q)&&(f==='all'||x.status===f));
+   const body=locked
+    ?'<p>🔒 Bloqueado. Conclua todas as '+chapterInfo[ch.n-2].total+' missões principais do capítulo anterior para desbloquear.</p>'
+    :filtered.map(x=>`
+      <div class="item">
+       <input class="check" type="checkbox" ${x.status==='done'?'checked':''} data-check="${esc(x.id)}" aria-label="Marcar concluído">
+       <div class="itemmain">
+        ${(x.hasMissables||missionHasPendingMissables(x))?`<div class="notice"><b>Atenção antes de avançar:</b> esta missão está associada a conteúdo perdível. Verifique: ${data.filter(z=>z.category==='missables'&&z.chapter===x.chapter&&z.status!=='done'&&z.status!=='lost').map(z=>esc(z.name)).join(', ')||'itens já registrados como conferidos'}.</div>`:''}
+        <button class="mission-open" type="button" data-mission-detail="${esc(x.id)}" style="display:block;border:0;background:none;color:inherit;padding:0;text-align:left;font-weight:650;font-size:inherit;cursor:pointer">${esc(x.name)} <span class="itemmeta">· Ver detalhes</span></button>
+        <div class="itemmeta">Nome original: ${esc(x.originalName||'—')}</div>
+        <div class="itemmeta">Localização: ${esc(missionLocation(x))}</div>
+        <div class="itemmeta description-field">${esc(missionDescription(x))}</div>
+        <span class="tag ${x.status==='done'?'ok':x.status==='lost'?'danger':x.status==='uncertain'?'warn':''}">${statusLabels[x.status]||'Pendente'}</span>
+       </div>
+      </div>`).join('')||'<div class="empty">Nenhuma missão encontrada com esse filtro.</div>';
+   if(Number(selectedChapter)!==ch.n)return '';
+   return `<section class="chapter-card ${locked?'locked':''}">
+    <div class="row"><h3>Capítulo ${ch.n} — ${ch.title}</h3><span class="tag ${locked?'warn':'ok'}">${locked?'Bloqueado':done+' / '+ch.total}</span></div>
+    <div class="progress"><i style="width:${Math.round(done/ch.total*100)}%"></i></div>
+    ${locked?body:'<p>'+done+' de '+ch.total+' missões principais concluídas.</p>'+body}
+   </section>`;
+  }).join('');
+ }else{
+  const list=data.filter(x=>x.category===view).filter(x=>Number(x.chapter)===Number(selectedChapter)).filter(x=>([x.name,x.originalName,x.description,x.notes,x.location].join(' ')).toLowerCase().includes(q)&&(f==='all'||x.status===f));
+  document.getElementById('items').innerHTML=list.length?list.map(x=>`
+   <div class="item">
+    <input class="check" type="checkbox" ${x.status==='done'?'checked':''} data-check="${esc(x.id)}" aria-label="Marcar concluído">
+    <div class="itemmain">
+     <div class="itemtitle">${esc(x.name)}</div>${x.originalName?'<div class="itemmeta">Nome original: '+esc(x.originalName)+'</div>':''}
+     <div class="itemmeta">Capítulo ${esc(x.chapter||'—')}${x.location?' • '+esc(x.location):''}${x.date?' • '+esc(x.date):''}${x.description?' • '+esc(x.description):''}${x.availableAnyChapter?' • Disponível em qualquer capítulo':''}</div>
+     <span class="tag ${x.status==='done'?'ok':x.status==='lost'?'danger':x.status==='uncertain'?'warn':''}">${statusLabels[x.status]||'A validar'}</span>
+     ${x.category==='missables'?'<span class="tag danger">Revisar perdibilidade</span>':''}
+     <select class="statusSelect" data-status="${esc(x.id)}" aria-label="Alterar status" style="margin:7px 0 0;background:#100e18;color:white;border:1px solid #342d42;border-radius:8px;padding:6px">
+      ${allowedStatusOptions(x)}
+     </select>
+    </div><button class="btn small" data-edit="${esc(x.id)}">Editar</button>
+   </div>`).join(''):'<div class="empty">Nenhum registro encontrado com esse filtro.</div>';
+ }
+ document.querySelectorAll('[data-check]').forEach(el=>el.addEventListener('change',()=>{
+  const x=data.find(i=>i.id===el.dataset.check);
+  if(x){x.status=el.checked?'done':'pending';if(x.status==='done'&&!x.date)x.date=new Date().toISOString().slice(0,10);save();if(x.category==='missions'&&x.status==='done')askMissablesForMission(x);}
+ }));
+ document.querySelectorAll('[data-status]').forEach(el=>el.addEventListener('change',()=>{
+  const x=data.find(i=>i.id===el.dataset.status);
+  if(x){x.status=x.category==='missions'?(el.value==='done'?'done':'pending'):el.value;if(x.status==='done'&&!x.date)x.date=new Date().toISOString().slice(0,10);save();if(x.category==='missions'&&x.status==='done')askMissablesForMission(x);}
+ }));
+ document.querySelectorAll('[data-mission-detail]').forEach(el=>el.addEventListener('click',()=>openMissionDetail(el.dataset.missionDetail)));
+ document.querySelectorAll('[data-edit]').forEach(el=>el.addEventListener('click',()=>openEdit(el.dataset.edit)));
+}
+function setView(v){
+  view=v;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  document.getElementById('home').classList.toggle('hidden',v!=='home');
+  document.getElementById('listView').classList.toggle('hidden',v==='home');
+  if(v!=='home')renderList(); render();
+}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)});
+document.getElementById('search').addEventListener('input',renderList);
+document.getElementById('filter').addEventListener('change',renderList);
+document.getElementById('chapterFilter').addEventListener('change',e=>{selectedChapter=e.target.value;renderList();});
+
+function askMissablesForMission(mission){
+ const linked=data.filter(x=>x.category==='missables'&&x.status!=='done'&&x.status!=='lost'&&(x.relatedMissionId===mission.id||x.relatedMissionId===mission.originalName||x.relatedMissionId===mission.name||(mission.hasMissables&&x.chapter===mission.chapter)));
+ if(!linked.length)return;
+ pendingMissableIds=linked.map(x=>x.id);
+ document.getElementById('missableConfirmText').textContent='A missão “'+mission.name+'” foi marcada como concluída. Você pegou este conteúdo perdível? '+linked.map(x=>x.name).join(', ')+'.';
+ document.getElementById('missableConfirmModal').classList.add('open');
+}
+function closeMissableConfirm(){document.getElementById('missableConfirmModal').classList.remove('open');pendingMissableIds=[];}
+document.getElementById('missableYes').onclick=()=>{pendingMissableIds.forEach(id=>{const item=data.find(x=>x.id===id);if(item){item.status='done';if(!item.date)item.date=new Date().toISOString().slice(0,10);}});save();closeMissableConfirm();};
+document.getElementById('missableNo').onclick=closeMissableConfirm;
+function openMissionDetail(id){
+ const x=data.find(i=>i.id===id&&i.category==='missions');
+ if(!x)return;
+ document.getElementById('missionDetailTitle').textContent=x.name;
+ document.getElementById('missionDetailChapter').textContent='Capítulo '+x.chapter+' • '+(x.originalName||'');
+ document.getElementById('missionMissableNotice').classList.toggle('hidden',!(x.hasMissables||missionHasPendingMissables(x)));
+ document.getElementById('missionDetailDescription').textContent=missionDescription(x);
+ document.getElementById('missionDetailLocation').textContent=missionLocation(x);
+ document.getElementById('missionDetailStatus').value=x.status==='done'?'done':'pending';
+ document.getElementById('missionDetailModal').dataset.missionId=x.id;
+ document.getElementById('missionDetailModal').classList.add('open');
+}
+function closeMissionDetail(){document.getElementById('missionDetailModal').classList.remove('open')}
+document.getElementById('closeMissionDetail').onclick=closeMissionDetail;
+document.getElementById('missionDetailModal').addEventListener('click',e=>{if(e.target.id==='missionDetailModal')closeMissionDetail()});
+document.getElementById('missionDetailStatus').addEventListener('change',e=>{
+ const id=document.getElementById('missionDetailModal').dataset.missionId;
+ const x=data.find(i=>i.id===id&&i.category==='missions');
+ if(!x)return;
+ x.status=e.target.value==='done'?'done':'pending';
+ if(x.status==='done'&&!x.date)x.date=new Date().toISOString().slice(0,10);
+ save();
+ document.getElementById('missionDetailStatus').value=x.status;
+ if(x.status==='done')askMissablesForMission(x);
+});
+function openEdit(id){
+  const existing=id?data.find(i=>i.id===id):null;
+  if(existing?.category==='missions'){return;}
+  editing=id||null;
+  const x=id?data.find(i=>i.id===id):null;
+  document.getElementById('modalTitle').textContent=x?'Editar registro':'Adicionar registro';
+  document.getElementById('fName').value=x?.name||'';
+  const category=x?.category||view;
+  document.getElementById('fCategory').value=category;
+  document.getElementById('fCategoryLabel').textContent=categoryLabels[category]||'Registro';
+  document.getElementById('fDescription').textContent=x?.description||x?.notes||'Descrição ainda não cadastrada.';
+  document.getElementById('fStatus').value=x?.status||'pending';
+  document.getElementById('fChapter').value=x?.chapter||1;
+  document.getElementById('fLocation').value=x?.location||'';
+  document.getElementById('fDate').value=x?.date||'';
+  document.getElementById('deleteBtn').style.visibility=x?'visible':'hidden';
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('addBtn').onclick=()=>openEdit();
+document.getElementById('closeModal').onclick=closeModal;
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.getElementById('itemForm').onsubmit=e=>{
+  e.preventDefault();
+  const obj={
+    id:editing||('u'+Date.now()),name:document.getElementById('fName').value.trim(),
+    category:document.getElementById('fCategory').value,status:document.getElementById('fStatus').value,
+    chapter:Math.max(1,Number(document.getElementById('fChapter').value)||1),
+    location:document.getElementById('fLocation').value.trim(),
+    date:document.getElementById('fDate').value,description:(data.find(x=>x.id===editing)?.description||data.find(x=>x.id===editing)?.notes||'')
+  };
+  if(editing)data=data.map(x=>x.id===editing?obj:x);else data.push(obj);
+  closeModal();save();
+};
+document.getElementById('deleteBtn').onclick=()=>{
+  if(!editing)return;
+  const x=data.find(i=>i.id===editing);
+  if(confirm('Excluir "'+(x?.name||'este registro')+'"? Esta ação não pode ser desfeita, exceto por backup.')){
+    data=data.filter(i=>i.id!==editing);closeModal();save();
+  }
+};
+document.getElementById('exportBtn').onclick=()=>{
+  const blob=new Blob([JSON.stringify({app:'GTA VI Story Tracker',version:2,exportedAt:new Date().toISOString(),items:data},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gta6-story-tracker-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+document.getElementById('importBtn').onclick=()=>document.getElementById('fileInput').click();
+document.getElementById('fileInput').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const j=JSON.parse(await f.text());
+    if(!Array.isArray(j.items)||!j.items.every(x=>x&&x.id&&x.name&&x.category&&x.status))throw Error('Formato inválido');
+    if(confirm('Importar '+j.items.length+' registros? Isso substituirá o progresso atual deste aparelho.')){data=j.items;save();alert('Backup importado com sucesso.');}
+  }catch(err){alert('Não foi possível importar: arquivo inválido ou corrompido.');}
+  e.target.value='';
+};
+document.getElementById('resetBtn').onclick=()=>{
+  if(confirm('Restaurar a base inicial? Isso substituirá os registros atuais neste aparelho. Exporte um backup antes, se necessário.')){data=clone(seed);save();}
+};
+render();
+setSaveState('Dados carregados neste aparelho');
+</script></body></html>
